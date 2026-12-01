@@ -1019,7 +1019,7 @@ footer {
 
 <header>
     <div class="logo" id="logoHome">PrimeNest <span>USA</span></div>
-    <div class="badge">Private Viewing Pass: $20.00 USDT</div>
+    <div class="badge">Private Viewing Pass: $150.00 USDT flat fee</div>
 </header>
 
 <!-- =========================================================
@@ -1029,7 +1029,7 @@ footer {
     <section class="hero">
         <div class="hero-content">
             <h1>Explore Real US Homes Room by Room</h1>
-            <p>Click any property below to explore its interactive floor plan, scroll room-by-room photos, and apply for a private viewing appointment ($20.00 USDT viewing fee).</p>
+            <p>Click any property below to explore its interactive floor plan, scroll room-by-room photos, and apply for a private viewing appointment ($150.00 USDT viewing fee).</p>
             <div class="filters">
                 <select id="cityFilter">
                     <option value="all">All US Cities</option>
@@ -1065,7 +1065,7 @@ footer {
 <div id="propertyDetailPage">
     <div class="detail-topbar">
         <button type="button" class="back-link" id="backFromDetailBtn">← Back to All Houses</button>
-        <span class="fee-note">Viewing Fee: $20.00 USDT • Book 3+ Days Ahead</span>
+        <span class="fee-note">Viewing Fee: $150.00 USDT • Book 3+ Days Ahead</span>
     </div>
 
     <!-- Top 5-Photo Collage -->
@@ -1107,7 +1107,7 @@ footer {
     <div class="prominent-fee-banner">
         <div>
             <h4>$20.00 USDT Viewing Application Fee Required</h4>
-            <p>Complete your details below, send exactly <strong>20 USDT</strong> to our wallet address, and upload your payment screenshot to confirm your viewing slot.</p>
+            <p>Complete your details below, send exactly <strong>150 USDT</strong> to our wallet address, and upload your payment screenshot to confirm your viewing slot.</p>
         </div>
         <div class="prominent-fee-badge">$20.00 USDT</div>
     </div>
@@ -1157,7 +1157,7 @@ footer {
             <div class="crypto-box">
                 <div class="crypto-header">
                     <span>Step 1: Send Crypto Viewing Fee</span>
-                    <span class="amount-pill">Amount Due: $20.00 USDT</span>
+                    <span class="amount-pill">Amount Due: $150.00 USDT</span>
                 </div>
 
                 <div class="field">
@@ -1170,12 +1170,12 @@ footer {
                 </div>
 
                 <div class="field">
-                    <label>Copy USDT Wallet Address & Send Exactly 20 USDT:</label>
+                    <label>Copy USDT Wallet Address & Send Exactly 150 USDT:</label>
                     <div class="wallet-row">
                         <input type="text" id="walletAddress" class="wallet-input" readonly>
                         <button type="button" class="copy-btn" id="copyWalletBtn">Copy Address</button>
                     </div>
-                    <p class="helper-text">Make sure the network matches (TRC20 / BEP20 / ERC20) before sending <strong>20 USDT</strong>.</p>
+                    <p class="helper-text">Make sure the network matches (TRC20 / BEP20 / ERC20) before sending <strong>150 USDT</strong>.</p>
                 </div>
 
                 <div class="field">
@@ -1184,16 +1184,16 @@ footer {
                 </div>
 
                 <div class="field" style="margin-bottom: 0;">
-                    <label for="paymentScreenshot">Step 2: Upload $20 USDT Payment Screenshot *</label>
+                    <label for="paymentScreenshot">Step 2: Upload $150 USDT Payment Screenshot *</label>
                     <div class="upload-box">
                         <input type="file" id="paymentScreenshot" accept="image/*" required>
-                        <p class="helper-text">Upload a clear screenshot (PNG, JPG, WEBP) showing the completed <strong>$20.00 USDT</strong> transfer.</p>
+                        <p class="helper-text">Upload a clear screenshot (PNG, JPG, WEBP) showing the completed <strong>$150.00 USDT</strong> transfer.</p>
                         <img id="screenshotPreview" class="screenshot-preview" alt="Payment screenshot preview">
                     </div>
                 </div>
             </div>
 
-            <button type="submit" class="btn-submit-app">Submit Application & $20 USDT Payment Proof</button>
+            <button type="submit" class="btn-submit-app">Submit Application & $150 USDT Payment Proof</button>
         </form>
 
         <div class="confirmation-box" id="confirmationBox"></div>
@@ -1213,7 +1213,7 @@ footer {
 
 <footer>
     <strong>PrimeNest USA Real Estate</strong><br>
-    Listing details reference active US MLS records. Private viewing applications require a $20.00 USDT fee and at least 3 days advance scheduling.
+    Listing details reference active US MLS records. Private viewing applications require a $150.00 USDT fee and at least 3 days advance scheduling.
 </footer>
 
 <script>
@@ -1922,18 +1922,18 @@ function openPropertyDetail(propertyId) {
     detailSidebar.innerHTML = `
         <div class="fee-callout-box">
             <div class="fee-callout-label">Private Viewing Pass Fee</div>
-            <div class="fee-callout-amount">$20.00 USDT</div>
+            <div class="fee-callout-amount">$150.00 USDT</div>
             <div class="fee-callout-sub">Payable via Crypto (TRC20 / BEP20 / ERC20)</div>
         </div>
         <h3>Book a Private Viewing</h3>
         <p>Ready to tour <strong>${selectedProperty.title}</strong> in person or via live video walkthrough?</p>
         <ul class="sidebar-highlights">
             <li><strong>1. Choose Date & Time:</strong> 3+ days in advance</li>
-            <li><strong>2. Pay Viewing Fee:</strong> Send $20.00 USDT</li>
+            <li><strong>2. Pay Viewing Fee:</strong> Send $150.00 USDT</li>
             <li><strong>3. Upload Proof:</strong> Attach payment screenshot</li>
         </ul>
         <button type="button" class="btn-apply-big" onclick="openApplicationPage(${selectedProperty.id})">
-            Apply for Viewing — Pay $20 USDT
+            Apply for Viewing — Pay $150 USDT
         </button>
     `;
 
@@ -1974,7 +1974,7 @@ photoLightbox.addEventListener("click", (e) => {
 });
 
 // =========================================================
-// PAGE 3: VIEWING APPLICATION & $20 USDT PAYMENT
+// PAGE 3: VIEWING APPLICATION & $150 USDT PAYMENT
 // =========================================================
 function getMinViewingDateString() {
     const today = new Date();
@@ -2066,7 +2066,7 @@ viewingApplicationForm.addEventListener("submit", (e) => {
     }
 
     if (!paymentScreenshot.files || paymentScreenshot.files.length === 0) {
-        alert("Please upload a screenshot of your $20 USDT payment.");
+        alert("Please upload a screenshot of your $150 USDT payment.");
         return;
     }
 
@@ -2083,10 +2083,10 @@ viewingApplicationForm.addEventListener("submit", (e) => {
         <strong>Property:</strong> ${selectedProperty.address} (${selectedProperty.mls})<br>
         <strong>Applicant:</strong> ${name} (${phone} | ${email})<br>
         <strong>Scheduled Day & Time:</strong> ${chosenDate} — ${timeSlot}<br>
-        <strong>Payment Method:</strong> $20.00 USDT (${network})<br>
+        <strong>Payment Method:</strong> $150.00 USDT (${network})<br>
         <strong>Uploaded Screenshot:</strong> ${fileName}<br>
         ${txHash ? `<strong>TXID:</strong> <span style="font-family:monospace; word-break:break-all;">${txHash}</span><br>` : ""}
-        Our agent will verify your $20 USDT payment screenshot and send final viewing confirmation to <strong>${email}</strong>.
+        Our agent will verify your $150 USDT payment screenshot and send final viewing confirmation to <strong>${email}</strong>.
     `;
     confirmationBox.style.display = "block";
     confirmationBox.scrollIntoView({ behavior: "smooth" });
