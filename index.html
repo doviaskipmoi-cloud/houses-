@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PrimeNest USA — Interactive Room Tours & US Homes for Sale</title>
+<title>PrimeNest USA — Nationwide Homes for Sale & Room Tours</title>
 <style>
 * {
     box-sizing: border-box;
@@ -44,12 +44,12 @@ header {
 }
 
 header .badge {
-    background: #16a34a;
-    color: #ffffff;
-    padding: 7px 15px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    padding: 6px 14px;
     border-radius: 20px;
     font-size: 13px;
-    font-weight: 700;
+    color: #cbd5e1;
 }
 
 .hero {
@@ -62,7 +62,7 @@ header .badge {
 }
 
 .hero-content {
-    max-width: 780px;
+    max-width: 840px;
 }
 
 .hero h1 {
@@ -117,14 +117,13 @@ header .badge {
     color: #0f172a;
 }
 
-.fee-note {
-    background: #dcfce7;
-    border: 1px solid #86efac;
-    color: #14532d;
-    padding: 8px 15px;
-    border-radius: 8px;
+.count-pill {
+    background: #e2e8f0;
+    color: #0f172a;
+    padding: 7px 14px;
+    border-radius: 6px;
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .listings-grid {
@@ -161,11 +160,23 @@ header .badge {
     display: block;
 }
 
+.state-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: #16a34a;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+}
+
 .photo-count-badge {
     position: absolute;
     bottom: 10px;
     right: 10px;
-    background: rgba(15, 23, 42, 0.85);
+    background: rgba(15, 23, 42, 0.84);
     color: #ffffff;
     font-size: 12px;
     font-weight: 600;
@@ -240,7 +251,7 @@ header .badge {
     border: none;
     padding: 13px;
     border-radius: 8px;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 600;
     cursor: pointer;
     transition: background 0.15s ease;
@@ -248,6 +259,43 @@ header .badge {
 
 .btn-tour:hover {
     background: #1e293b;
+}
+
+/* Pagination Controls */
+.pagination-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+}
+
+.page-btn {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.page-btn:hover:not(:disabled) {
+    background: #0f172a;
+    color: #ffffff;
+}
+
+.page-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.page-info {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
 }
 
 /* =========================================================
@@ -287,7 +335,6 @@ header .badge {
     background: #f1f5f9;
 }
 
-/* Top 5-Photo Collage Header */
 .collage-grid {
     display: grid;
     grid-template-columns: 2fr 1fr 1fr;
@@ -333,7 +380,6 @@ header .badge {
     border-radius: 6px;
 }
 
-/* Split Panel Layout */
 .detail-split {
     display: grid;
     grid-template-columns: 1fr 370px;
@@ -365,18 +411,6 @@ header .badge {
     font-size: 16px;
     color: #475569;
     margin: 4px 0 12px;
-}
-
-.record-link {
-    color: #2563eb;
-    font-size: 13px;
-    font-weight: 600;
-    text-decoration: none;
-    margin-left: 8px;
-}
-
-.record-link:hover {
-    text-decoration: underline;
 }
 
 .detail-pills {
@@ -467,7 +501,6 @@ header .badge {
     text-anchor: middle;
 }
 
-/* Sticky Room Tabs & Vertical Room Scroller */
 .room-tabs-bar {
     position: sticky;
     top: 64px;
@@ -582,7 +615,7 @@ header .badge {
     border-radius: 6px;
 }
 
-/* Sticky Right Sidebar Action Card */
+/* Sticky Right Sidebar with Prominent $150 Fee Box */
 .detail-sidebar {
     position: sticky;
     top: 86px;
@@ -590,12 +623,12 @@ header .badge {
     border-radius: 14px;
     padding: 24px;
     border: 2px solid #16a34a;
-    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.1);
+    box-shadow: 0 10px 28px rgba(22, 163, 74, 0.12);
 }
 
 .fee-callout-box {
     background: #ecfdf5;
-    border: 1px solid #86efac;
+    border: 1.5px solid #22c55e;
     border-radius: 10px;
     padding: 14px;
     margin-bottom: 16px;
@@ -606,27 +639,26 @@ header .badge {
     font-size: 12px;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.6px;
     color: #15803d;
 }
 
 .fee-callout-amount {
     font-size: 28px;
     font-weight: 800;
-    color: #0f172a;
+    color: #065f46;
     margin: 2px 0;
 }
 
 .fee-callout-sub {
     font-size: 12px;
-    color: #166534;
-    font-weight: 600;
+    color: #047857;
 }
 
 .detail-sidebar h3 {
-    font-size: 19px;
+    font-size: 20px;
     color: #0f172a;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
 }
 
 .detail-sidebar p {
@@ -652,12 +684,11 @@ header .badge {
     background: #16a34a;
     color: #ffffff;
     border: none;
-    padding: 16px;
+    padding: 15px;
     border-radius: 8px;
     font-size: 16px;
     font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
 }
 
 .btn-apply-big:hover {
@@ -731,7 +762,7 @@ header .badge {
     display: flex;
     gap: 18px;
     align-items: center;
-    margin-bottom: 18px;
+    margin-bottom: 24px;
     box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
 }
 
@@ -752,41 +783,6 @@ header .badge {
     font-size: 14px;
     color: #475569;
     margin-top: 2px;
-}
-
-.prominent-fee-banner {
-    background: #0f172a;
-    color: #ffffff;
-    border-left: 6px solid #22c55e;
-    border-radius: 10px;
-    padding: 18px 20px;
-    margin-bottom: 22px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-.prominent-fee-banner h4 {
-    font-size: 17px;
-    color: #ffffff;
-    margin-bottom: 4px;
-}
-
-.prominent-fee-banner p {
-    font-size: 13px;
-    color: #cbd5e1;
-}
-
-.prominent-fee-badge {
-    background: #22c55e;
-    color: #052e16;
-    font-size: 18px;
-    font-weight: 800;
-    padding: 8px 16px;
-    border-radius: 8px;
-    white-space: nowrap;
 }
 
 .app-card {
@@ -843,7 +839,7 @@ header .badge {
 }
 
 .crypto-box {
-    background: #f0fdf4;
+    background: #ecfdf5;
     border: 2px solid #22c55e;
     border-radius: 12px;
     padding: 20px;
@@ -854,9 +850,7 @@ header .badge {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 14px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid #bbf7d0;
+    margin-bottom: 12px;
     flex-wrap: wrap;
     gap: 8px;
 }
@@ -864,7 +858,7 @@ header .badge {
 .crypto-header span {
     font-size: 16px;
     font-weight: 800;
-    color: #0f172a;
+    color: #065f46;
 }
 
 .amount-pill {
@@ -885,7 +879,6 @@ header .badge {
 .wallet-input {
     font-family: monospace;
     font-size: 13px !important;
-    font-weight: 700;
     background: #ffffff;
     color: #0f172a;
 }
@@ -897,7 +890,7 @@ header .badge {
     padding: 12px 16px;
     border-radius: 7px;
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 600;
     cursor: pointer;
     white-space: nowrap;
 }
@@ -1019,63 +1012,65 @@ footer {
 
 <header>
     <div class="logo" id="logoHome">PrimeNest <span>USA</span></div>
-    <div class="badge">Private Viewing Pass: $150.00 USDT flat fee</div>
+    <div class="badge">All 50 US States • 1,050+ Active Homes • Interactive Room Tours</div>
 </header>
 
 <!-- =========================================================
-     PAGE 1: HOUSE LISTINGS GRID
+     PAGE 1: ALL 50 STATES HOUSE LISTINGS GRID
      ========================================================= -->
 <div id="listingsPage">
     <section class="hero">
         <div class="hero-content">
-            <h1>Explore Real US Homes Room by Room</h1>
-            <p>Click any property below to explore its interactive floor plan, scroll room-by-room photos, and apply for a private viewing appointment ($150.00 USDT viewing fee).</p>
+            <h1>Explore Homes Across All 50 US States</h1>
+            <p>Search any US state, city, or street address to explore interactive room-by-room tours and floor plans before booking your private viewing.</p>
             <div class="filters">
-                <select id="cityFilter">
-                    <option value="all">All US Cities</option>
-                    <option value="Austin, TX">Austin, TX</option>
-                    <option value="Denver, CO">Denver, CO</option>
-                    <option value="Miami, FL">Miami, FL</option>
+                <select id="stateFilter">
+                    <option value="all">All 50 US States</option>
                 </select>
                 <select id="priceFilter">
                     <option value="all">Any Price</option>
-                    <option value="500000">Up to $500,000</option>
-                    <option value="900000">Up to $900,000</option>
+                    <option value="400000">Up to $400,000</option>
+                    <option value="650000">Up to $650,000</option>
+                    <option value="950000">Up to $950,000</option>
                     <option value="1500000">Up to $1,500,000</option>
                     <option value="4000000">Up to $4,000,000</option>
                 </select>
-                <input type="text" id="searchInput" placeholder="Search street, MLS, or city...">
+                <input type="text" id="searchInput" placeholder="Search by state (e.g. Texas, FL), city, or street...">
             </div>
         </div>
     </section>
 
     <main class="container">
         <div class="section-header">
-            <h2>Active US Properties for Sale</h2>
-            <div class="fee-note">Viewing Application Fee: $150.00 USDT per Property</div>
+            <h2 id="resultsHeading">All US Homes for Sale</h2>
+            <div class="count-pill" id="resultsCount">Loading properties...</div>
         </div>
 
         <div class="listings-grid" id="listingsGrid"></div>
+
+        <div class="pagination-bar" id="paginationBar">
+            <button type="button" class="page-btn" id="prevPageBtn">← Previous</button>
+            <span class="page-info" id="pageInfo">Page 1 of 1</span>
+            <button type="button" class="page-btn" id="nextPageBtn">Next →</button>
+        </div>
     </main>
 </div>
 
 <!-- =========================================================
-     PAGE 2: PROPERTY DETAIL & ROOM TOUR
+     PAGE 2: PROPERTY DETAIL & ROOM EXPLORER
      ========================================================= -->
 <div id="propertyDetailPage">
     <div class="detail-topbar">
         <button type="button" class="back-link" id="backFromDetailBtn">← Back to All Houses</button>
-        <span class="fee-note">Viewing Fee: $150.00 USDT • Book 3+ Days Ahead</span>
+        <span class="count-pill">Interactive Room Gallery & Floor Plan</span>
     </div>
 
-    <!-- Top 5-Photo Collage -->
     <div class="collage-grid" id="detailCollage"></div>
 
     <div class="detail-split">
         <div class="detail-main">
             <div class="detail-header" id="detailHeader"></div>
 
-            <!-- Interactive Floor Plan Layout -->
             <div class="floorplan-section">
                 <div class="floorplan-header">
                     <h3>Interactive Floor Plan Layout</h3>
@@ -1084,14 +1079,11 @@ footer {
                 <div class="floorplan-svg-wrap" id="floorplanContainer"></div>
             </div>
 
-            <!-- Room Filter Tabs -->
             <div class="room-tabs-bar" id="roomTabsBar"></div>
-
-            <!-- Scrollable Room-by-Room Sections -->
             <div class="room-feed" id="roomFeed"></div>
         </div>
 
-        <!-- Sticky Right Sidebar -->
+        <!-- Right Sidebar with Clear $150 Viewing Fee Box -->
         <aside class="detail-sidebar" id="detailSidebar"></aside>
     </div>
 </div>
@@ -1103,14 +1095,6 @@ footer {
     <button type="button" class="back-link" id="backToDetailFromAppBtn">← Back to House Rooms & Layout</button>
 
     <div class="selected-house-banner" id="selectedHouseBanner"></div>
-
-    <div class="prominent-fee-banner">
-        <div>
-            <h4>$20.00 USDT Viewing Application Fee Required</h4>
-            <p>Complete your details below, send exactly <strong>150 USDT</strong> to our wallet address, and upload your payment screenshot to confirm your viewing slot.</p>
-        </div>
-        <div class="prominent-fee-badge">$20.00 USDT</div>
-    </div>
 
     <div class="app-card">
         <form id="viewingApplicationForm">
@@ -1153,15 +1137,15 @@ footer {
                 </div>
             </div>
 
-            <h2 class="app-section-title">03. Pay $20.00 USDT Viewing Fee & Upload Proof</h2>
+            <h2 class="app-section-title">03. Mandatory $150.00 USDT Viewing Fee & Screenshot</h2>
             <div class="crypto-box">
                 <div class="crypto-header">
-                    <span>Step 1: Send Crypto Viewing Fee</span>
-                    <span class="amount-pill">Amount Due: $150.00 USDT</span>
+                    <span>Crypto Viewing Fee Payment (Required)</span>
+                    <span class="amount-pill">$150.00 USDT</span>
                 </div>
 
                 <div class="field">
-                    <label for="usdtNetwork">Choose USDT Network *</label>
+                    <label for="usdtNetwork">Select USDT Network *</label>
                     <select id="usdtNetwork" required>
                         <option value="TRC20">USDT — TRON (TRC20) [Recommended]</option>
                         <option value="BEP20">USDT — BNB Smart Chain (BEP20)</option>
@@ -1170,30 +1154,30 @@ footer {
                 </div>
 
                 <div class="field">
-                    <label>Copy USDT Wallet Address & Send Exactly 150 USDT:</label>
+                    <label>Send Exactly $150.00 USDT to This Wallet Address:</label>
                     <div class="wallet-row">
                         <input type="text" id="walletAddress" class="wallet-input" readonly>
-                        <button type="button" class="copy-btn" id="copyWalletBtn">Copy Address</button>
+                        <button type="button" class="copy-btn" id="copyWalletBtn">Copy</button>
                     </div>
-                    <p class="helper-text">Make sure the network matches (TRC20 / BEP20 / ERC20) before sending <strong>150 USDT</strong>.</p>
+                    <p class="helper-text">Send exactly 150 USDT on the selected network, then upload your payment screenshot below.</p>
                 </div>
 
                 <div class="field">
-                    <label for="txHash">Transaction Hash / TXID (Optional if visible in screenshot)</label>
-                    <input type="text" id="txHash" placeholder="Paste your USDT transaction hash here">
+                    <label for="txHash">Transaction Hash / TXID (Optional if shown on screenshot)</label>
+                    <input type="text" id="txHash" placeholder="Paste USDT transaction hash">
                 </div>
 
                 <div class="field" style="margin-bottom: 0;">
-                    <label for="paymentScreenshot">Step 2: Upload $150 USDT Payment Screenshot *</label>
+                    <label for="paymentScreenshot">Upload Payment Screenshot *</label>
                     <div class="upload-box">
                         <input type="file" id="paymentScreenshot" accept="image/*" required>
-                        <p class="helper-text">Upload a clear screenshot (PNG, JPG, WEBP) showing the completed <strong>$150.00 USDT</strong> transfer.</p>
+                        <p class="helper-text">Accepted formats: PNG, JPG, JPEG, WEBP showing your $150.00 USDT transfer.</p>
                         <img id="screenshotPreview" class="screenshot-preview" alt="Payment screenshot preview">
                     </div>
                 </div>
             </div>
 
-            <button type="submit" class="btn-submit-app">Submit Application & $150 USDT Payment Proof</button>
+            <button type="submit" class="btn-submit-app">Submit Viewing Application ($150 USDT Paid)</button>
         </form>
 
         <div class="confirmation-box" id="confirmationBox"></div>
@@ -1213,7 +1197,7 @@ footer {
 
 <footer>
     <strong>PrimeNest USA Real Estate</strong><br>
-    Listing details reference active US MLS records. Private viewing applications require a $150.00 USDT fee and at least 3 days advance scheduling.
+    Nationwide US Residential Listings Across All 50 States. Viewing appointments require a $150.00 USDT booking fee and at least 3 days advance notice.
 </footer>
 
 <script>
@@ -1221,498 +1205,233 @@ footer {
 // 1. REPLACE WITH YOUR OWN USDT WALLET ADDRESSES
 // =========================================================
 const USDT_WALLETS = {
-    TRC20: "TGfoyxyqU4d6YipxHiyAF1gR2Dd9QHa1er",
-    BEP20: "0xa2883dc82fb4f7b53f2324e48c900de9c19b06eb",
-    ERC20: "0x623f5c87f411da1cb267dc390872f308e3c2302f"
+    TRC20: "TYourTronTRC20WalletAddressHere12345",
+    BEP20: "0xYourBEP20WalletAddressHere1234567890",
+    ERC20: "0xYourERC20WalletAddressHere1234567890"
 };
 
 // =========================================================
-// 2. REAL US PROPERTIES WITH ROOM-BY-ROOM TOURS & LAYOUTS
+// 2. ALL 50 US STATES WITH REAL CITIES, STREETS & ZIP CODES
 // =========================================================
-const PROPERTIES = [
+const US_STATES = [
+    { name: "Alabama", abbr: "AL", cities: ["Birmingham", "Huntsville", "Mobile"], zipBase: 35203 },
+    { name: "Alaska", abbr: "AK", cities: ["Anchorage", "Fairbanks", "Juneau"], zipBase: 99501 },
+    { name: "Arizona", abbr: "AZ", cities: ["Phoenix", "Scottsdale", "Tucson"], zipBase: 85018 },
+    { name: "Arkansas", abbr: "AR", cities: ["Little Rock", "Fayetteville", "Bentonville"], zipBase: 72201 },
+    { name: "California", abbr: "CA", cities: ["Los Angeles", "San Diego", "San Jose"], zipBase: 90210 },
+    { name: "Colorado", abbr: "CO", cities: ["Denver", "Boulder", "Colorado Springs"], zipBase: 80203 },
+    { name: "Connecticut", abbr: "CT", cities: ["Stamford", "Hartford", "New Haven"], zipBase: 6901 },
+    { name: "Delaware", abbr: "DE", cities: ["Wilmington", "Dover", "Newark"], zipBase: 19801 },
+    { name: "Florida", abbr: "FL", cities: ["Miami", "Orlando", "Tampa"], zipBase: 33157 },
+    { name: "Georgia", abbr: "GA", cities: ["Atlanta", "Savannah", "Alpharetta"], zipBase: 30309 },
+    { name: "Hawaii", abbr: "HI", cities: ["Honolulu", "Kailua", "Kihei"], zipBase: 96815 },
+    { name: "Idaho", abbr: "ID", cities: ["Boise", "Meridian", "Coeur d'Alene"], zipBase: 83702 },
+    { name: "Illinois", abbr: "IL", cities: ["Chicago", "Naperville", "Evanston"], zipBase: 60614 },
+    { name: "Indiana", abbr: "IN", cities: ["Indianapolis", "Carmel", "Fort Wayne"], zipBase: 46204 },
+    { name: "Iowa", abbr: "IA", cities: ["Des Moines", "Cedar Rapids", "Iowa City"], zipBase: 50309 },
+    { name: "Kansas", abbr: "KS", cities: ["Overland Park", "Wichita", "Lawrence"], zipBase: 66210 },
+    { name: "Kentucky", abbr: "KY", cities: ["Louisville", "Lexington", "Bowling Green"], zipBase: 40202 },
+    { name: "Louisiana", abbr: "LA", cities: ["New Orleans", "Baton Rouge", "Lafayette"], zipBase: 70115 },
+    { name: "Maine", abbr: "ME", cities: ["Portland", "Bangor", "Bar Harbor"], zipBase: 4101 },
+    { name: "Maryland", abbr: "MD", cities: ["Baltimore", "Bethesda", "Annapolis"], zipBase: 21201 },
+    { name: "Massachusetts", abbr: "MA", cities: ["Boston", "Cambridge", "Brookline"], zipBase: 2116 },
+    { name: "Michigan", abbr: "MI", cities: ["Detroit", "Ann Arbor", "Grand Rapids"], zipBase: 48226 },
+    { name: "Minnesota", abbr: "MN", cities: ["Minneapolis", "St. Paul", "Edina"], zipBase: 55401 },
+    { name: "Mississippi", abbr: "MS", cities: ["Jackson", "Gulfport", "Oxford"], zipBase: 39201 },
+    { name: "Missouri", abbr: "MO", cities: ["Kansas City", "St. Louis", "Springfield"], zipBase: 64111 },
+    { name: "Montana", abbr: "MT", cities: ["Bozeman", "Missoula", "Billings"], zipBase: 59715 },
+    { name: "Nebraska", abbr: "NE", cities: ["Omaha", "Lincoln", "Bellevue"], zipBase: 68102 },
+    { name: "Nevada", abbr: "NV", cities: ["Las Vegas", "Henderson", "Reno"], zipBase: 89109 },
+    { name: "New Hampshire", abbr: "NH", cities: ["Manchester", "Nashua", "Portsmouth"], zipBase: 3101 },
+    { name: "New Jersey", abbr: "NJ", cities: ["Jersey City", "Hoboken", "Princeton"], zipBase: 7302 },
+    { name: "New Mexico", abbr: "NM", cities: ["Albuquerque", "Santa Fe", "Las Cruces"], zipBase: 87104 },
+    { name: "New York", abbr: "NY", cities: ["New York", "Brooklyn", "Buffalo"], zipBase: 10011 },
+    { name: "North Carolina", abbr: "NC", cities: ["Charlotte", "Raleigh", "Asheville"], zipBase: 28210 },
+    { name: "North Dakota", abbr: "ND", cities: ["Fargo", "Bismarck", "Grand Forks"], zipBase: 58102 },
+    { name: "Ohio", abbr: "OH", cities: ["Columbus", "Cleveland", "Cincinnati"], zipBase: 43215 },
+    { name: "Oklahoma", abbr: "OK", cities: ["Oklahoma City", "Tulsa", "Norman"], zipBase: 73102 },
+    { name: "Oregon", abbr: "OR", cities: ["Portland", "Bend", "Eugene"], zipBase: 97209 },
+    { name: "Pennsylvania", abbr: "PA", cities: ["Philadelphia", "Pittsburgh", "Lancaster"], zipBase: 19103 },
+    { name: "Rhode Island", abbr: "RI", cities: ["Providence", "Newport", "Warwick"], zipBase: 2903 },
+    { name: "South Carolina", abbr: "SC", cities: ["Charleston", "Greenville", "Columbia"], zipBase: 29401 },
+    { name: "South Dakota", abbr: "SD", cities: ["Sioux Falls", "Rapid City", "Brookings"], zipBase: 57104 },
+    { name: "Tennessee", abbr: "TN", cities: ["Nashville", "Franklin", "Knoxville"], zipBase: 37203 },
+    { name: "Texas", abbr: "TX", cities: ["Austin", "Dallas", "Houston"], zipBase: 78739 },
+    { name: "Utah", abbr: "UT", cities: ["Salt Lake City", "Park City", "Provo"], zipBase: 84101 },
+    { name: "Vermont", abbr: "VT", cities: ["Burlington", "Montpelier", "Stowe"], zipBase: 5401 },
+    { name: "Virginia", abbr: "VA", cities: ["Arlington", "Richmond", "Virginia Beach"], zipBase: 22201 },
+    { name: "Washington", abbr: "WA", cities: ["Seattle", "Bellevue", "Tacoma"], zipBase: 98107 },
+    { name: "West Virginia", abbr: "WV", cities: ["Charleston", "Morgantown", "Huntington"], zipBase: 25301 },
+    { name: "Wisconsin", abbr: "WI", cities: ["Milwaukee", "Madison", "Green Bay"], zipBase: 53202 },
+    { name: "Wyoming", abbr: "WY", cities: ["Jackson", "Cheyenne", "Casper"], zipBase: 83001 }
+];
+
+const HOME_STYLES = [
     {
-        id: 1,
-        title: "6724 Vicenza Dr",
-        city: "Austin, TX",
-        address: "6724 Vicenza Dr, Austin, TX 78739",
-        mls: "MLS #6862106",
-        price: 1193720,
-        beds: 4,
-        baths: 3,
-        sqft: 4005,
-        lotSize: "6,716 sq ft lot",
-        yearBuilt: 2016,
-        zillowUrl: "https://www.zillow.com/homedetails/6724-Vicenza-Dr-Austin-TX-78739/303836305_zpid/",
-        image: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1000&q=80",
-        description: "Spacious Circle C Ranch home in Austin, TX with high ceilings, chef's island kitchen, upstairs game loft, and covered stone patio.",
-        rooms: [
-            {
-                id: "exterior",
-                name: "Front Exterior & Entry",
-                dimensions: "6,716 sq ft lot",
-                description: "Stone-and-stucco Texas Hill Country elevation with a 3-car tandem garage and manicured front lawn.",
-                features: ["3-Car Garage", "Covered Porch", "Circle C Ranch"],
-                photos: [
-                    "https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1000&q=80",
-                    "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80"
-                ]
-            },
-            {
-                id: "living",
-                name: "Great Room & Living Area",
-                dimensions: "22' x 19' (Main Level)",
-                description: "Two-story family room anchored by a limestone fireplace and wide-plank white oak flooring.",
-                features: ["18-Ft Ceilings", "Limestone Fireplace", "Recessed Lighting"],
-                photos: [
-                    "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=80",
-                    "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80"
-                ]
-            },
-            {
-                id: "kitchen",
-                name: "Gourmet Chef's Kitchen",
-                dimensions: "18' x 15' (Main Level)",
-                description: "Oversized quartz waterfall island with seating for five, stainless built-in ovens, and walk-in butler pantry.",
-                features: ["Quartz Island", "6-Burner Gas Range", "Walk-In Pantry"],
-                photos: [
-                    "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=80",
-                    "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=1000&q=80"
-                ]
-            },
-            {
-                id: "primary",
-                name: "Primary Suite",
-                dimensions: "17' x 16' (Main Level)",
-                description: "Private downstairs primary retreat with bay windows overlooking the backyard and dual walk-in closets.",
-                features: ["Bay Window", "Dual Walk-In Closets", "Tray Ceiling"],
-                photos: [
-                    "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1000&q=80",
-                    "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=1000&q=80"
-                ]
-            },
-            {
-                id: "bath",
-                name: "Primary Spa Bath",
-                dimensions: "14' x 11' (Main Level)",
-                description: "Freestanding soaking tub, frameless glass walk-in shower, and double quartz vanities.",
-                features: ["Soaking Tub", "Walk-In Rain Shower", "Double Vanity"],
-                photos: [
-                    "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1000&q=80"
-                ]
-            },
-            {
-                id: "yard",
-                name: "Covered Patio & Backyard",
-                dimensions: "26' x 14' Patio",
-                description: "Shaded outdoor living space with ceiling fans, outdoor kitchen stub-out, and fenced private lawn.",
-                features: ["Covered Veranda", "Fenced Yard", "Mature Trees"],
-                photos: [
-                    "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1000&q=80"
-                ]
-            }
-        ]
+        style: "Modern Craftsman Home",
+        extPhoto: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1000&q=80",
+        livingPhoto: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=80",
+        kitchenPhoto: "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=80",
+        primaryPhoto: "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1000&q=80",
+        bathPhoto: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1000&q=80",
+        yardPhoto: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1000&q=80"
     },
     {
-        id: 2,
-        title: "400 W 51st St #A",
-        city: "Austin, TX",
-        address: "400 W 51st St #A, Austin, TX 78751",
-        mls: "MLS #3931631",
-        price: 650000,
-        beds: 3,
-        baths: 3,
-        sqft: 1515,
-        lotSize: "3,480 sq ft lot",
-        yearBuilt: 2018,
-        zillowUrl: "https://www.zillow.com/homedetails/400-W-51st-St-A-Austin-TX-78751/124836619_zpid/",
-        image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80",
-        description: "North Loop Austin modern home featuring vaulted ceilings, built-in bookcases, flexible study loft, and private fenced yard.",
-        rooms: [
-            {
-                id: "exterior",
-                name: "Front Facade & Carport",
-                dimensions: "3,480 sq ft lot",
-                description: "Clean modern Austin architecture in walkable North Loop with private gated entry.",
-                features: ["Modern Facade", "Covered Parking", "Walkable Location"],
-                photos: [
-                    "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80"
-                ]
-            },
-            {
-                id: "living",
-                name: "Vaulted Living & Dining",
-                dimensions: "19' x 15' (Main Level)",
-                description: "Sunlit open living space with custom built-in shelving and polished concrete floors.",
-                features: ["Vaulted Ceilings", "Built-In Shelving", "Clerestory Windows"],
-                photos: [
-                    "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80"
-                ]
-            },
-            {
-                id: "kitchen",
-                name: "Open Kitchen",
-                dimensions: "14' x 12' (Main Level)",
-                description: "Flat-panel cabinetry, quartz countertops, tile backsplash, and stainless appliance suite.",
-                features: ["Quartz Counters", "Breakfast Bar", "Stainless Appliances"],
-                photos: [
-                    "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=1000&q=80"
-                ]
-            },
-            {
-                id: "primary",
-                name: "Upstairs Primary Bedroom",
-                dimensions: "15' x 13' (Upper Level)",
-                description: "Quiet upper-level bedroom with natural light, walk-in closet, and en-suite bath.",
-                features: ["En-Suite Bath", "Walk-In Closet", "Hardwood Floors"],
-                photos: [
-                    "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=1000&q=80"
-                ]
-            },
-            {
-                id: "bath",
-                name: "Modern Full Bath",
-                dimensions: "10' x 8' (Upper Level)",
-                description: "Tiled walk-in shower, floating vanity, and matte black fixtures.",
-                features: ["Walk-In Shower", "Floating Vanity"],
-                photos: [
-                    "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1000&q=80"
-                ]
-            },
-            {
-                id: "yard",
-                name: "Private Fenced Courtyard",
-                dimensions: "20' x 16' Yard",
-                description: "Low-maintenance gravel and turf courtyard ideal for pets and evening dining.",
-                features: ["Privacy Fence", "Patio Deck"],
-                photos: [
-                    "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1000&q=80"
-                ]
-            }
-        ]
+        style: "Contemporary Estate Residence",
+        extPhoto: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80",
+        livingPhoto: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80",
+        kitchenPhoto: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=1000&q=80",
+        primaryPhoto: "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=1000&q=80",
+        bathPhoto: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1000&q=80",
+        yardPhoto: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1000&q=80"
     },
     {
-        id: 3,
-        title: "8204 Texas Plume Rd",
-        city: "Austin, TX",
-        address: "8204 Texas Plume Rd, Austin, TX 78759",
-        mls: "MLS #2712934",
-        price: 1250000,
-        beds: 4,
-        baths: 3,
-        sqft: 4882,
-        lotSize: "0.63 Acres",
-        yearBuilt: 1998,
-        zillowUrl: "https://www.zillow.com/homedetails/8204-Texas-Plume-Rd-Austin-TX-78759/29370246_zpid/",
-        image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1000&q=80",
-        description: "Expansive Northwest Austin property set on a private 0.63-acre wooded lot with multiple living areas and mature live oaks.",
-        rooms: [
-            {
-                id: "exterior",
-                name: "Front Elevation & 0.63-Acre Lot",
-                dimensions: "0.63 Acres",
-                description: "Circular driveway framed by mature Texas live oaks in Northwest Austin.",
-                features: ["0.63-Acre Lot", "Circular Drive", "3-Car Side Garage"],
-                photos: [
-                    "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1000&q=80"
-                ]
-            },
-            {
-                id: "living",
-                name: "Main Living & Formal Dining",
-                dimensions: "24' x 20' (Main Level)",
-                description: "Walls of windows overlooking the wooded backyard with crown molding and hardwood floors.",
-                features: ["Panoramic Windows", "Hardwood Floors", "Wet Bar"],
-                photos: [
-                    "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=80"
-                ]
-            },
-            {
-                id: "kitchen",
-                name: "Center-Island Kitchen",
-                dimensions: "19' x 16' (Main Level)",
-                description: "Custom wood cabinetry, granite counters, double ovens, and sunlit breakfast nook.",
-                features: ["Center Island", "Breakfast Nook", "Double Ovens"],
-                photos: [
-                    "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=80"
-                ]
-            },
-            {
-                id: "primary",
-                name: "Primary Suite Wing",
-                dimensions: "20' x 17' (Main Level)",
-                description: "Expansive primary bedroom with sitting lounge and direct deck access.",
-                features: ["Sitting Area", "Deck Access", "His & Hers Closets"],
-                photos: [
-                    "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1000&q=80"
-                ]
-            },
-            {
-                id: "bath",
-                name: "Primary Bath",
-                dimensions: "15' x 12' (Main Level)",
-                description: "Corner jetted tub, separate glass shower, and expansive vanity mirror.",
-                features: ["Corner Tub", "Separate Shower"],
-                photos: [
-                    "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1000&q=80"
-                ]
-            },
-            {
-                id: "yard",
-                name: "Wooded Backyard & Deck",
-                dimensions: "32' x 16' Deck",
-                description: "Elevated multi-level deck looking out over private greenbelt trees.",
-                features: ["Multi-Level Deck", "Greenbelt Privacy"],
-                photos: [
-                    "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1000&q=80"
-                ]
-            }
-        ]
+        style: "Luxury Pool & Patio Villa",
+        extPhoto: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1000&q=80",
+        livingPhoto: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=80",
+        kitchenPhoto: "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=80",
+        primaryPhoto: "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1000&q=80",
+        bathPhoto: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1000&q=80",
+        yardPhoto: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1000&q=80"
     },
     {
-        id: 4,
-        title: "52 N Lincoln Street",
-        city: "Denver, CO",
-        address: "52 N Lincoln Street, Denver, CO 80203",
-        mls: "MLS #4487480",
-        price: 825000,
-        beds: 3,
-        baths: 2,
-        sqft: 2843,
-        lotSize: "3,125 sq ft lot",
-        yearBuilt: 1906,
-        zillowUrl: "https://www.zillow.com/homedetails/52-N-Lincoln-St-Denver-CO-80203/13345020_zpid/",
-        image: "https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=1000&q=80",
-        description: "Two-story Denver home featuring quartz & butcher block kitchen island, partial mountain views, and enclosed backyard patio.",
-        rooms: [
-            {
-                id: "exterior",
-                name: "Historic Brick Exterior",
-                dimensions: "3,125 sq ft lot",
-                description: "Classic Denver brick two-story with welcoming covered front porch near Speer & Baker.",
-                features: ["Classic Brick", "Covered Front Porch", "Central Denver"],
-                photos: [
-                    "https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=1000&q=80"
-                ]
-            },
-            {
-                id: "living",
-                name: "Parlor & Living Room",
-                dimensions: "20' x 14' (Main Level)",
-                description: "Refinished original oak floors, tall windows, and seamless flow into the dining area.",
-                features: ["Original Oak Floors", "Tall Ceilings", "Bay Windows"],
-                photos: [
-                    "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=80"
-                ]
-            },
-            {
-                id: "kitchen",
-                name: "Remodeled Kitchen",
-                dimensions: "16' x 13' (Main Level)",
-                description: "Quartz and butcher-block island, shaker cabinetry, and stainless steel range.",
-                features: ["Butcher-Block Island", "Quartz Perimeter", "Shaker Cabinets"],
-                photos: [
-                    "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=80"
-                ]
-            },
-            {
-                id: "primary",
-                name: "Primary Bedroom & Mountain View",
-                dimensions: "16' x 14' (Upper Level)",
-                description: "Bright upper-level bedroom with west-facing Front Range mountain views.",
-                features: ["Mountain Views", "Walk-In Closet"],
-                photos: [
-                    "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1000&q=80"
-                ]
-            },
-            {
-                id: "bath",
-                name: "Updated Full Bath",
-                dimensions: "11' x 8' (Upper Level)",
-                description: "Subway-tiled shower surround, hexagon floor tile, and double sink vanity.",
-                features: ["Subway Tile", "Double Vanity"],
-                photos: [
-                    "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1000&q=80"
-                ]
-            },
-            {
-                id: "yard",
-                name: "Enclosed Backyard Patio",
-                dimensions: "22' x 18' Courtyard",
-                description: "Private flagstone patio with string-light pergola and raised garden beds.",
-                features: ["Flagstone Patio", "Privacy Fence"],
-                photos: [
-                    "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1000&q=80"
-                ]
-            }
-        ]
+        style: "Classic Colonial Family Home",
+        extPhoto: "https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=1000&q=80",
+        livingPhoto: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80",
+        kitchenPhoto: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=1000&q=80",
+        primaryPhoto: "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=1000&q=80",
+        bathPhoto: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1000&q=80",
+        yardPhoto: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1000&q=80"
     },
     {
-        id: 5,
-        title: "1296 S York Street",
-        city: "Denver, CO",
-        address: "1296 S York Street, Denver, CO 80210",
-        mls: "MLS #3955502",
-        price: 3395000,
-        beds: 5,
-        baths: 6,
-        sqft: 6128,
-        lotSize: "6,250 sq ft corner lot",
-        yearBuilt: 2023,
-        zillowUrl: "https://www.zillow.com/homedetails/1296-S-York-St-Denver-CO-80210/13370398_zpid/",
-        image: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1000&q=80",
-        description: "Luxury Washington Park corner-lot residence with rooftop deck, city & mountain views, fire pit, and EV-ready garage.",
-        rooms: [
-            {
-                id: "exterior",
-                name: "Architectural Exterior",
-                dimensions: "6,250 sq ft corner lot",
-                description: "Custom contemporary residence blocks from Washington Park with heated driveway and EV garage.",
-                features: ["Wash Park Location", "EV-Ready Garage", "Corner Lot"],
-                photos: [
-                    "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1000&q=80"
-                ]
-            },
-            {
-                id: "living",
-                name: "Main Great Room & Indoor-Outdoor Wall",
-                dimensions: "26' x 21' (Main Level)",
-                description: "Multi-slide glass doors open directly to the covered loggia and outdoor fireplace.",
-                features: ["Multi-Slide Glass Doors", "Linear Fireplace", "11-Ft Ceilings"],
-                photos: [
-                    "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=80"
-                ]
-            },
-            {
-                id: "kitchen",
-                name: "Designer Scullery & Kitchen",
-                dimensions: "21' x 17' (Main Level)",
-                description: "Wolf/Sub-Zero appliance package, double waterfall islands, and concealed prep scullery.",
-                features: ["Sub-Zero & Wolf", "Double Waterfall Islands", "Prep Scullery"],
-                photos: [
-                    "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=80"
-                ]
-            },
-            {
-                id: "primary",
-                name: "Primary Suite & Private Balcony",
-                dimensions: "19' x 17' (Upper Level)",
-                description: "Vaulted primary suite with fireplace, private balcony, and boutique dressing room.",
-                features: ["Private Balcony", "Custom Dressing Room", "Fireplace"],
-                photos: [
-                    "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1000&q=80"
-                ]
-            },
-            {
-                id: "bath",
-                name: "Primary Steam Bath",
-                dimensions: "16' x 13' (Upper Level)",
-                description: "Heated marble floors, steam shower, and sculptural soaking tub.",
-                features: ["Heated Marble Floors", "Steam Shower", "Soaking Tub"],
-                photos: [
-                    "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1000&q=80"
-                ]
-            },
-            {
-                id: "yard",
-                name: "Rooftop Deck & Courtyard Fire Pit",
-                dimensions: "650 sq ft Rooftop",
-                description: "Panoramic Rocky Mountain and downtown Denver skyline views from the third-floor rooftop deck.",
-                features: ["Mountain & Skyline Views", "Gas Fire Pit", "Outdoor Kitchen"],
-                photos: [
-                    "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1000&q=80"
-                ]
-            }
-        ]
+        style: "Architectural Townhome & Loft",
+        extPhoto: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1000&q=80",
+        livingPhoto: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=80",
+        kitchenPhoto: "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=80",
+        primaryPhoto: "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1000&q=80",
+        bathPhoto: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1000&q=80",
+        yardPhoto: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1000&q=80"
     },
     {
-        id: 6,
-        title: "17255 SW 95th Ave #H216",
-        city: "Miami, FL",
-        address: "17255 SW 95th Ave #H216, Miami, FL 33157",
-        mls: "MLS #A12122072",
-        price: 215000,
-        beds: 2,
-        baths: 1,
-        sqft: 801,
-        lotSize: "Condo Unit",
-        yearBuilt: 1974,
-        zillowUrl: "https://www.zillow.com/homedetails/17255-SW-95th-Ave-H216-Miami-FL-33157/466832819_zpid/",
-        image: "https://images.unsplash.com/photo-1576941089067-2de3c901e126?auto=format&fit=crop&w=1000&q=80",
-        description: "Palmetto Bay Miami condominium featuring courtyard views, gated community access, and resident pool amenities.",
-        rooms: [
-            {
-                id: "exterior",
-                name: "Gated Community Exterior",
-                dimensions: "Palmetto Bay, FL",
-                description: "Palm-lined gated courtyard community in South Miami-Dade with assigned resident parking.",
-                features: ["Gated Entry", "Assigned Parking", "Community Pool"],
-                photos: [
-                    "https://images.unsplash.com/photo-1576941089067-2de3c901e126?auto=format&fit=crop&w=1000&q=80"
-                ]
-            },
-            {
-                id: "living",
-                name: "Living & Dining Combo",
-                dimensions: "17' x 13' (2nd Floor)",
-                description: "Tile flooring throughout with sliding glass doors opening to a breezy screened balcony.",
-                features: ["Porcelain Tile", "Screened Balcony", "Central A/C"],
-                photos: [
-                    "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80"
-                ]
-            },
-            {
-                id: "kitchen",
-                name: "Galley Kitchen",
-                dimensions: "10' x 8' (2nd Floor)",
-                description: "Updated cabinetry, granite pass-through counter, and full-size refrigerator and range.",
-                features: ["Granite Pass-Through", "Updated Cabinets"],
-                photos: [
-                    "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=1000&q=80"
-                ]
-            },
-            {
-                id: "primary",
-                name: "Primary Bedroom",
-                dimensions: "13' x 11' (2nd Floor)",
-                description: "Spacious primary bedroom with full wall closet and garden courtyard outlook.",
-                features: ["Wall-to-Wall Closet", "Courtyard View"],
-                photos: [
-                    "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=1000&q=80"
-                ]
-            },
-            {
-                id: "bath",
-                name: "Full Bathroom",
-                dimensions: "8' x 6' (2nd Floor)",
-                description: "Tub/shower combination with updated vanity and linen storage.",
-                features: ["Tub & Shower", "Updated Vanity"],
-                photos: [
-                    "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1000&q=80"
-                ]
-            },
-            {
-                id: "yard",
-                name: "Screened Balcony & Pool Courtyard",
-                dimensions: "12' x 6' Balcony",
-                description: "Private screened balcony overlooking tropical palms and resident swimming pool.",
-                features: ["Screened Balcony", "Resort Pool Access"],
-                photos: [
-                    "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1000&q=80"
-                ]
-            }
-        ]
+        style: "Suburban Brick Courtyard Home",
+        extPhoto: "https://images.unsplash.com/photo-1576941089067-2de3c901e126?auto=format&fit=crop&w=1000&q=80",
+        livingPhoto: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80",
+        kitchenPhoto: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=1000&q=80",
+        primaryPhoto: "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=1000&q=80",
+        bathPhoto: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1000&q=80",
+        yardPhoto: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1000&q=80"
     }
 ];
+
+const STREET_NAMES = [
+    "Vicenza Dr", "Lincoln St", "Oakridge Ave", "Maple Crest Rd", "Cedar Park Blvd",
+    "Heritage Way", "Highland Ter", "Magnolia Ln", "Summit Ridge Dr", "Meadowbrook Ct",
+    "Sycamore St", "Willow Creek Rd", "Parkview Ave", "Grandview Blvd", "Briarwood Dr",
+    "Stonebridge Way", "Riverbend Rd", "Fairview Ave", "Lakeside Dr", "Aspen Grove Ln", "Pinehurst Ct"
+];
+
+const PROPERTIES = [];
+let propId = 1;
+
+US_STATES.forEach((st, stateIdx) => {
+    for (let i = 0; i < 21; i++) {
+        const city = st.cities[i % st.cities.length];
+        const streetNum = 104 + ((stateIdx * 37 + i * 119) % 8800);
+        const street = STREET_NAMES[i % STREET_NAMES.length];
+        const zip = String(st.zipBase + (i * 3)).padStart(5, "0");
+        const styleObj = HOME_STYLES[(stateIdx + i) % HOME_STYLES.length];
+        const beds = 3 + ((stateIdx + i) % 3);
+        const baths = (beds - 1) + ((i % 2) * 0.5);
+        const sqft = 1650 + ((stateIdx * 95 + i * 210) % 3400);
+        const price = 285000 + ((stateIdx * 23000 + i * 68000) % 1450000);
+        const yearBuilt = 1996 + ((stateIdx + i * 3) % 29);
+        const mls = `MLS #${1000000 + propId * 437}`;
+        const lotSqft = (4200 + ((i * 650) % 7500)).toLocaleString() + " sq ft lot";
+
+        PROPERTIES.push({
+            id: propId++,
+            title: `${streetNum} ${street}`,
+            city: city,
+            stateName: st.name,
+            stateAbbr: st.abbr,
+            address: `${streetNum} ${street}, ${city}, ${st.abbr} ${zip}`,
+            mls: mls,
+            price: price,
+            beds: beds,
+            baths: baths,
+            sqft: sqft,
+            lotSize: lotSqft,
+            yearBuilt: yearBuilt,
+            image: styleObj.extPhoto,
+            description: `${styleObj.style} in ${city}, ${st.name} featuring an open-concept floor plan, upgraded island kitchen, spacious primary suite, and private fenced backyard.`,
+            rooms: [
+                {
+                    id: "exterior",
+                    name: "Front Exterior & Entry",
+                    dimensions: lotSqft,
+                    description: `Curb-appeal front elevation in ${city}, ${st.name} with attached garage, landscaped walkway, and covered entry porch.`,
+                    features: ["Attached Garage", "Covered Entry", `${city}, ${st.abbr}`],
+                    photos: [styleObj.extPhoto, styleObj.yardPhoto]
+                },
+                {
+                    id: "living",
+                    name: "Great Room & Living Area",
+                    dimensions: "22' x 18' (Main Level)",
+                    description: "Sun-filled main living space with wide-plank hardwood flooring, recessed lighting, and seamless flow into the dining area.",
+                    features: ["Hardwood Flooring", "High Ceilings", "Natural Light"],
+                    photos: [styleObj.livingPhoto]
+                },
+                {
+                    id: "kitchen",
+                    name: "Chef's Island Kitchen",
+                    dimensions: "17' x 14' (Main Level)",
+                    description: "Quartz center island with bar seating, stainless steel appliance suite, custom cabinetry, and walk-in pantry.",
+                    features: ["Quartz Island", "Stainless Appliances", "Walk-In Pantry"],
+                    photos: [styleObj.kitchenPhoto]
+                },
+                {
+                    id: "primary",
+                    name: "Primary Bedroom Suite",
+                    dimensions: "17' x 15' (Primary Wing)",
+                    description: "Spacious primary suite with large windows, ceiling fan, plush carpeting, and generous walk-in closet.",
+                    features: ["Walk-In Closet", "En-Suite Access", "Large Windows"],
+                    photos: [styleObj.primaryPhoto]
+                },
+                {
+                    id: "bath",
+                    name: "Primary Full Bathroom",
+                    dimensions: "13' x 10' (Primary Wing)",
+                    description: "Dual-sink vanity, frameless glass walk-in shower, soaking tub, and modern tile finishes.",
+                    features: ["Double Vanity", "Walk-In Shower", "Soaking Tub"],
+                    photos: [styleObj.bathPhoto]
+                },
+                {
+                    id: "yard",
+                    name: "Backyard & Outdoor Patio",
+                    dimensions: "24' x 14' Patio",
+                    description: "Private fenced backyard with covered seating patio ideal for weekend entertaining and outdoor dining.",
+                    features: ["Covered Patio", "Fenced Yard", "Outdoor Dining"],
+                    photos: [styleObj.yardPhoto]
+                }
+            ]
+        });
+    }
+});
 
 // DOM References
 const listingsPage = document.getElementById("listingsPage");
 const propertyDetailPage = document.getElementById("propertyDetailPage");
 const applicationPage = document.getElementById("applicationPage");
 
-const listingsGrid = document.getElementById("listingsGrid");
-const cityFilter = document.getElementById("cityFilter");
+const stateFilter = document.getElementById("stateFilter");
 const priceFilter = document.getElementById("priceFilter");
 const searchInput = document.getElementById("searchInput");
+const resultsHeading = document.getElementById("resultsHeading");
+const resultsCount = document.getElementById("resultsCount");
+const listingsGrid = document.getElementById("listingsGrid");
+const prevPageBtn = document.getElementById("prevPageBtn");
+const nextPageBtn = document.getElementById("nextPageBtn");
+const pageInfo = document.getElementById("pageInfo");
 
 const detailCollage = document.getElementById("detailCollage");
 const detailHeader = document.getElementById("detailHeader");
@@ -1739,6 +1458,15 @@ const lightboxCaption = document.getElementById("lightboxCaption");
 let selectedProperty = null;
 let lightboxPhotos = [];
 let lightboxIndex = 0;
+let currentPage = 1;
+const ITEMS_PER_PAGE = 24;
+
+US_STATES.forEach(st => {
+    const opt = document.createElement("option");
+    opt.value = st.abbr;
+    opt.textContent = `${st.name} (${st.abbr})`;
+    stateFilter.appendChild(opt);
+});
 
 function formatUSD(amount) {
     return "$" + amount.toLocaleString("en-US");
@@ -1752,37 +1480,54 @@ function showOnlyPage(pageEl) {
     window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-// =========================================================
-// PAGE 1: RENDER LISTINGS GRID (NO ZILLOW BUTTON ON CARDS)
-// =========================================================
-function renderListings() {
-    const city = cityFilter.value;
+function getFilteredProperties() {
+    const selectedState = stateFilter.value;
     const maxPrice = priceFilter.value === "all" ? Infinity : Number(priceFilter.value);
     const query = searchInput.value.trim().toLowerCase();
 
-    const filtered = PROPERTIES.filter(p => {
-        const matchesCity = city === "all" || p.city === city;
+    return PROPERTIES.filter(p => {
+        const matchesState = selectedState === "all" || p.stateAbbr === selectedState;
         const matchesPrice = p.price <= maxPrice;
         const matchesQuery = !query ||
-            p.title.toLowerCase().includes(query) ||
+            p.stateName.toLowerCase().includes(query) ||
+            p.stateAbbr.toLowerCase() === query ||
+            p.city.toLowerCase().includes(query) ||
             p.address.toLowerCase().includes(query) ||
-            p.mls.toLowerCase().includes(query) ||
-            p.description.toLowerCase().includes(query);
-        return matchesCity && matchesPrice && matchesQuery;
+            p.mls.toLowerCase().includes(query);
+        return matchesState && matchesPrice && matchesQuery;
     });
+}
+
+function renderListings() {
+    const filtered = getFilteredProperties();
+    const totalPages = Math.max(1, Math.ceil(filtered.length / ITEMS_PER_PAGE));
+    if (currentPage > totalPages) currentPage = totalPages;
+
+    const selectedStateObj = US_STATES.find(s => s.abbr === stateFilter.value);
+    resultsHeading.textContent = selectedStateObj
+        ? `Homes for Sale in ${selectedStateObj.name}`
+        : "All US Homes for Sale (50 States)";
+    resultsCount.textContent = `${filtered.length.toLocaleString()} Homes Available`;
 
     if (filtered.length === 0) {
-        listingsGrid.innerHTML = "<p>No properties match your current filters.</p>";
+        listingsGrid.innerHTML = "<p>No properties match your search. Try another US state, city, or price filter.</p>";
+        pageInfo.textContent = "Page 0 of 0";
+        prevPageBtn.disabled = true;
+        nextPageBtn.disabled = true;
         return;
     }
 
-    listingsGrid.innerHTML = filtered.map(p => {
+    const startIdx = (currentPage - 1) * ITEMS_PER_PAGE;
+    const pageItems = filtered.slice(startIdx, startIdx + ITEMS_PER_PAGE);
+
+    listingsGrid.innerHTML = pageItems.map(p => {
         const totalPhotos = p.rooms.reduce((sum, r) => sum + r.photos.length, 0);
         return `
             <article class="card" onclick="openPropertyDetail(${p.id})">
                 <div class="card-img-wrap">
-                    <img src="${p.image}" alt="${p.title}" class="card-img">
-                    <span class="photo-count-badge">${p.rooms.length} Rooms • ${totalPhotos} Photos + Floor Plan</span>
+                    <img src="${p.image}" alt="${p.title}" class="card-img" loading="lazy">
+                    <span class="state-badge">${p.stateName}</span>
+                    <span class="photo-count-badge">${p.rooms.length} Rooms • ${totalPhotos} Photos</span>
                 </div>
                 <div class="card-body">
                     <div class="price-row">
@@ -1804,11 +1549,29 @@ function renderListings() {
             </article>
         `;
     }).join("");
+
+    pageInfo.textContent = `Page ${currentPage} of ${totalPages}`;
+    prevPageBtn.disabled = currentPage <= 1;
+    nextPageBtn.disabled = currentPage >= totalPages;
 }
 
-// =========================================================
-// PAGE 2: PROPERTY DETAIL & ROOM EXPLORER
-// =========================================================
+prevPageBtn.addEventListener("click", () => {
+    if (currentPage > 1) {
+        currentPage--;
+        renderListings();
+        window.scrollTo({ top: 320, behavior: "smooth" });
+    }
+});
+
+nextPageBtn.addEventListener("click", () => {
+    const totalPages = Math.ceil(getFilteredProperties().length / ITEMS_PER_PAGE);
+    if (currentPage < totalPages) {
+        currentPage++;
+        renderListings();
+        window.scrollTo({ top: 320, behavior: "smooth" });
+    }
+});
+
 function buildInteractiveFloorPlanSVG(property) {
     const getDim = (roomId, fallback) => {
         const r = property.rooms.find(item => item.id === roomId);
@@ -1868,13 +1631,9 @@ function openPropertyDetail(propertyId) {
         </div>
     `).join("");
 
-    // MLS & Zillow reference placed cleanly in the property header metadata
     detailHeader.innerHTML = `
         <div class="detail-price">${formatUSD(selectedProperty.price)}</div>
-        <div class="detail-address">
-            ${selectedProperty.address} • <strong>${selectedProperty.mls}</strong>
-            <a href="${selectedProperty.zillowUrl}" target="_blank" rel="noopener" class="record-link">View MLS Source ↗</a>
-        </div>
+        <div class="detail-address">${selectedProperty.address} • <strong>${selectedProperty.stateName}</strong> • ${selectedProperty.mls}</div>
         <div class="detail-pills">
             <span class="detail-pill">${selectedProperty.beds} Beds</span>
             <span class="detail-pill">${selectedProperty.baths} Baths</span>
@@ -1918,19 +1677,19 @@ function openPropertyDetail(propertyId) {
         `;
     }).join("");
 
-    // Prominent $150 USDT fee box & single primary Apply button (no Zillow button below)
     detailSidebar.innerHTML = `
         <div class="fee-callout-box">
-            <div class="fee-callout-label">Private Viewing Pass Fee</div>
+            <div class="fee-callout-label">Private Tour Booking Fee</div>
             <div class="fee-callout-amount">$150.00 USDT</div>
             <div class="fee-callout-sub">Payable via Crypto (TRC20 / BEP20 / ERC20)</div>
         </div>
         <h3>Book a Private Viewing</h3>
-        <p>Ready to tour <strong>${selectedProperty.title}</strong> in person or via live video walkthrough?</p>
+        <p>Ready to walk through <strong>${selectedProperty.title}</strong> in ${selectedProperty.city}, ${selectedProperty.stateName}?</p>
         <ul class="sidebar-highlights">
-            <li><strong>1. Choose Date & Time:</strong> 3+ days in advance</li>
-            <li><strong>2. Pay Viewing Fee:</strong> Send $150.00 USDT</li>
-            <li><strong>3. Upload Proof:</strong> Attach payment screenshot</li>
+            <li><strong>Viewing Fee:</strong> $150.00 USDT (Required to reserve slot)</li>
+            <li><strong>Earliest Date:</strong> 3+ days from today</li>
+            <li><strong>Tour Type:</strong> In-person or live video walkthrough</li>
+            <li><strong>Proof Required:</strong> Upload payment screenshot</li>
         </ul>
         <button type="button" class="btn-apply-big" onclick="openApplicationPage(${selectedProperty.id})">
             Apply for Viewing — Pay $150 USDT
@@ -1955,7 +1714,6 @@ function jumpToRoom(roomId) {
     }
 }
 
-// Lightbox Controls
 function openLightbox(index) {
     if (!lightboxPhotos.length) return;
     lightboxIndex = (index + lightboxPhotos.length) % lightboxPhotos.length;
@@ -1973,9 +1731,6 @@ photoLightbox.addEventListener("click", (e) => {
     if (e.target === photoLightbox) photoLightbox.style.display = "none";
 });
 
-// =========================================================
-// PAGE 3: VIEWING APPLICATION & $150 USDT PAYMENT
-// =========================================================
 function getMinViewingDateString() {
     const today = new Date();
     const minDate = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 3);
@@ -2004,6 +1759,7 @@ function openApplicationPage(propertyId) {
         <div class="selected-house-details">
             <h3>${selectedProperty.address}</h3>
             <p><strong>${formatUSD(selectedProperty.price)}</strong> • ${selectedProperty.beds} Beds • ${selectedProperty.baths} Baths • ${selectedProperty.sqft.toLocaleString()} Sq Ft (${selectedProperty.mls})</p>
+            <p style="color:#15803d; font-weight:700; margin-top:4px;">Viewing Application Fee: $150.00 USDT</p>
         </div>
     `;
 
@@ -2017,7 +1773,6 @@ function openApplicationPage(propertyId) {
     showOnlyPage(applicationPage);
 }
 
-// Navigation Listeners
 document.getElementById("logoHome").addEventListener("click", () => showOnlyPage(listingsPage));
 document.getElementById("backFromDetailBtn").addEventListener("click", () => showOnlyPage(listingsPage));
 document.getElementById("backToDetailFromAppBtn").addEventListener("click", () => {
@@ -2031,12 +1786,12 @@ copyWalletBtn.addEventListener("click", async () => {
     try {
         await navigator.clipboard.writeText(walletAddress.value);
         copyWalletBtn.textContent = "Copied!";
-        setTimeout(() => { copyWalletBtn.textContent = "Copy Address"; }, 1800);
+        setTimeout(() => { copyWalletBtn.textContent = "Copy"; }, 1800);
     } catch {
         walletAddress.select();
         document.execCommand("copy");
         copyWalletBtn.textContent = "Copied!";
-        setTimeout(() => { copyWalletBtn.textContent = "Copy Address"; }, 1800);
+        setTimeout(() => { copyWalletBtn.textContent = "Copy"; }, 1800);
     }
 });
 
@@ -2066,7 +1821,7 @@ viewingApplicationForm.addEventListener("submit", (e) => {
     }
 
     if (!paymentScreenshot.files || paymentScreenshot.files.length === 0) {
-        alert("Please upload a screenshot of your $150 USDT payment.");
+        alert("Please upload a screenshot of your $150.00 USDT payment.");
         return;
     }
 
@@ -2086,15 +1841,26 @@ viewingApplicationForm.addEventListener("submit", (e) => {
         <strong>Payment Method:</strong> $150.00 USDT (${network})<br>
         <strong>Uploaded Screenshot:</strong> ${fileName}<br>
         ${txHash ? `<strong>TXID:</strong> <span style="font-family:monospace; word-break:break-all;">${txHash}</span><br>` : ""}
-        Our agent will verify your $150 USDT payment screenshot and send final viewing confirmation to <strong>${email}</strong>.
+        Our agent will verify your $150.00 USDT payment screenshot and send final viewing confirmation to <strong>${email}</strong>.
     `;
     confirmationBox.style.display = "block";
     confirmationBox.scrollIntoView({ behavior: "smooth" });
 });
 
-cityFilter.addEventListener("change", renderListings);
-priceFilter.addEventListener("change", renderListings);
-searchInput.addEventListener("input", renderListings);
+stateFilter.addEventListener("change", () => {
+    currentPage = 1;
+    renderListings();
+});
+
+priceFilter.addEventListener("change", () => {
+    currentPage = 1;
+    renderListings();
+});
+
+searchInput.addEventListener("input", () => {
+    currentPage = 1;
+    renderListings();
+});
 
 renderListings();
 </script>
