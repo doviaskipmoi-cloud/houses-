@@ -1684,4 +1684,384 @@ const confirmationBox = document.getElementById("confirmationBox");
 
 const photoLightbox = document.getElementById("photoLightbox");
 const lightboxImg = document.getElementById("lightboxImg");
-const lightboxCaption = document.getElement
+const lightboxCaption = document.getElementById("lightboxCaption");
+
+let selectedProperty = null;
+let lightboxPhotos = [];
+let lightboxIndex = 0;
+
+function formatUSD(amount) {
+    return "$" + amount.toLocaleString("en-US");
+}
+
+function showOnlyPage(pageEl) {
+    listingsPage.style.display = "none";
+    propertyDetailPage.style.display = "none";
+    applicationPage.style.display = "none";
+    pageEl.style.display = "block";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// =========================================================
+// PAGE 1: RENDER LISTINGS GRID
+// =========================================================
+function renderListings() {
+    const city = cityFilter.value;
+    const maxPrice = priceFilter.value === "all" ? Infinity : Number(priceFilter.value);
+    const query = searchInput.value.trim().toLowerCase();
+
+    const filtered = PROPERTIES.filter(p => {
+        const matchesCity = city === "all" || p.city === city;
+        const matchesPrice = p.price <= maxPrice;
+        const matchesQuery = !query ||
+            p.title.toLowerCase().includes(query) ||
+            p.address.toLowerCase().includes(query) ||
+            p.mls.toLowerCase().includes(query) ||
+            p.description.toLowerCase().includes(query);
+        return matchesCity && matchesPrice && matchesQuery;
+    });
+
+    if (filtered.length === 0) {
+        listingsGrid.innerHTML = "<p>No Zillow properties match your current filters.</p>";
+        return;
+    }
+
+    listingsGrid.innerHTML = filtered.map(p => {
+        const totalPhotos = p.rooms.reduce((sum, r) => sum + r.photos.length, 0);
+        return `
+            <article class="card" onclick="openPropertyDetail(${p.id})">
+                <div class="card-img-wrap">
+                    <img src="${p.image}" alt="${p.title}" class="card-img">
+                    <span class="photo-count-badge">${p.rooms.length} Rooms • ${totalPhotos} Photos + Floor Plan</span>
+                </div>
+                <div class="card-body">
+                    <div class="price-row">
+                        <span class="price">${formatUSD(p.price)}</span>
+                        <span class="mls-tag">${p.mls}</span>
+                    </div>
+                    <h3 class="title">${p.title}</h3>
+                    <p class="location">${p.address}</p>
+                    <div class="specs">
+                        <span><strong>${p.beds}</strong> Beds</span>
+                        <span><strong>${p.baths}</strong> Baths</span>
+                        <span><strong>${p.sqft.toLocaleString()}</strong> Sq Ft</span>
+                    </div>
+                    <p class="desc">${p.description}</p>
+                    <div class="card-actions">
+                        <button type="button" class="btn-tour" onclick="event.stopPropagation(); openPropertyDetail(${p.id})">
+                            Tour Rooms & Layout
+                        </button>
+                        <a href="${p.zillowUrl}" target="_blank" rel="noopener" class="btn-zillow" onclick="event.stopPropagation()">
+                            Zillow ↗
+                        </a>
+                    </div>
+                </div>
+            </article>
+        `;
+    }).join("");
+}
+
+// =========================================================
+// PAGE 2: ZILLOW-STYLE PROPERTY DETAIL & ROOM EXPLORER
+// =========================================================
+function buildInteractiveFloorPlanSVG(property) {
+    const getDim = (roomId, fallback) => {
+        const r = property.rooms.find(item => item.id === roomId);
+        return r ? r.dimensions : fallback;
+    };
+
+    return `
+        <svg viewBox="0 0 640 310" role="img" aria-label="Interactive Floor Plan for ${property.title}">
+            <!-- Outer Walls -->
+            <rect x="20" y="20" width="600" height="270" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="3"/>
+
+            <!-- Backyard / Patio -->
+            <rect class="fp-room" data-room="yard" x="20" y="20" width="600" height="65" onclick="jumpToRoom('yard')"/>
+            <text class="fp-label" x="320" y="48">BACKYARD / PATIO</text>
+            <text class="fp-dim" x="320" y="65">${getDim('yard', 'Outdoor Space')}</text>
+
+            <!-- Kitchen -->
+            <rect class="fp-room" data-room="kitchen" x="20" y="85" width="210" height="110" onclick="jumpToRoom('kitchen')"/>
+            <text class="fp-label" x="125" y="135">KITCHEN</text>
+            <text class="fp-dim" x="125" y="152">${getDim('kitchen', '')}</text>
+
+            <!-- Living / Great Room -->
+            <rect class="fp-room" data-room="living" x="230" y="85" width="210" height="110" onclick="jumpToRoom('living')"/>
+            <text class="fp-label" x="335" y="135">LIVING / GREAT ROOM</text>
+            <text class="fp-dim" x="335" y="152">${getDim('living', '')}</text>
+
+            <!-- Primary Suite -->
+            <rect class="fp-room" data-room="primary" x="440" y="85" width="180" height="125" onclick="jumpToRoom('primary')"/>
+            <text class="fp-label" x="530" y="142">PRIMARY BEDROOM</text>
+            <text class="fp-dim" x="530" y="159">${getDim('primary', '')}</text>
+
+            <!-- Front Exterior / Entry -->
+            <rect class="fp-room" data-room="exterior" x="20" y="195" width="420" height="95" onclick="jumpToRoom('exterior')"/>
+            <text class="fp-label" x="230" y="238">FRONT ENTRY & GARAGE / EXTERIOR</text>
+            <text class="fp-dim" x="230" y="255">${getDim('exterior', '')}</text>
+
+            <!-- Primary Bath -->
+            <rect class="fp-room" data-room="bath" x="440" y="210" width="180" height="80" onclick="jumpToRoom('bath')"/>
+            <text class="fp-label" x="530" y="246">PRIMARY BATH</text>
+            <text class="fp-dim" x="530" y="263">${getDim('bath', '')}</text>
+        </svg>
+    `;
+}
+
+function openPropertyDetail(propertyId) {
+    selectedProperty = PROPERTIES.find(p => p.id === propertyId);
+    if (!selectedProperty) return;
+
+    // Flatten all room photos for lightbox navigation
+    lightboxPhotos = [];
+    selectedProperty.rooms.forEach(room => {
+        room.photos.forEach(url => {
+            lightboxPhotos.push({
+                url,
+                caption: `${selectedProperty.title} — ${room.name} (${room.dimensions})`
+            });
+        });
+    });
+
+    // Build top 5-image Zillow-style collage
+    const collageSlots = lightboxPhotos.slice(0, 5);
+    detailCollage.innerHTML = collageSlots.map((item, idx) => `
+        <div class="collage-item ${idx === 0 ? "main-shot" : ""}" onclick="openLightbox(${idx})">
+            <img src="${item.url}" alt="${item.caption}">
+            <span class="collage-label">${item.caption.split("— ")[1] || "View Photo"}</span>
+        </div>
+    `).join("");
+
+    // Header details
+    detailHeader.innerHTML = `
+        <div class="detail-price">${formatUSD(selectedProperty.price)}</div>
+        <div class="detail-address">${selectedProperty.address} • <strong>${selectedProperty.mls}</strong></div>
+        <div class="detail-pills">
+            <span class="detail-pill">${selectedProperty.beds} Beds</span>
+            <span class="detail-pill">${selectedProperty.baths} Baths</span>
+            <span class="detail-pill">${selectedProperty.sqft.toLocaleString()} Sq Ft</span>
+            <span class="detail-pill">${selectedProperty.lotSize}</span>
+            <span class="detail-pill">Built ${selectedProperty.yearBuilt}</span>
+        </div>
+    `;
+
+    // Interactive Floor Plan
+    floorplanContainer.innerHTML = buildInteractiveFloorPlanSVG(selectedProperty);
+
+    // Room Navigation Tabs
+    roomTabsBar.innerHTML = selectedProperty.rooms.map((room, i) => `
+        <button type="button" class="room-tab ${i === 0 ? "active" : ""}" data-room="${room.id}" onclick="jumpToRoom('${room.id}')">
+            ${room.name} (${room.photos.length})
+        </button>
+    `).join("");
+
+    // Vertical Room-by-Room Scroller
+    let globalPhotoIdx = 0;
+    roomFeed.innerHTML = selectedProperty.rooms.map(room => {
+        const photoTags = room.photos.map(url => {
+            const currentIdx = globalPhotoIdx++;
+            return `<img src="${url}" alt="${room.name}" onclick="openLightbox(${currentIdx})">`;
+        }).join("");
+
+        const featureTags = room.features.map(f => `<span class="feature-chip">${f}</span>`).join("");
+
+        return `
+            <section class="room-block" id="room-${room.id}" data-room="${room.id}">
+                <div class="room-block-header">
+                    <h4>${room.name}</h4>
+                    <span class="room-dimensions">${room.dimensions}</span>
+                </div>
+                <div class="room-photo-scroll">
+                    ${photoTags}
+                </div>
+                <div class="room-block-body">
+                    <p>${room.description}</p>
+                    <div class="room-features">${featureTags}</div>
+                </div>
+            </section>
+        `;
+    }).join("");
+
+    // Sticky Right Sidebar CTA
+    detailSidebar.innerHTML = `
+        <h3>Like This Layout?</h3>
+        <p>Schedule a private in-person or live video tour of <strong>${selectedProperty.title}</strong>.</p>
+        <ul class="sidebar-highlights">
+            <li><strong>Viewing Fee:</strong> $20.00 USDT (Crypto)</li>
+            <li><strong>Lead Time:</strong> 3+ Days in Advance</li>
+            <li><strong>Includes:</strong> Full room & lot walkthrough</li>
+            <li><strong>MLS Reference:</strong> ${selectedProperty.mls}</li>
+        </ul>
+        <button type="button" class="btn-apply-big" onclick="openApplicationPage(${selectedProperty.id})">
+            Apply for Viewing ($20 USDT)
+        </button>
+        <a href="${selectedProperty.zillowUrl}" target="_blank" rel="noopener" class="btn-zillow-outline">
+            View Official Zillow Record ↗
+        </a>
+    `;
+
+    showOnlyPage(propertyDetailPage);
+}
+
+function jumpToRoom(roomId) {
+    // Highlight tab
+    document.querySelectorAll(".room-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.room === roomId);
+    });
+
+    // Highlight floorplan room
+    document.querySelectorAll(".fp-room").forEach(rect => {
+        rect.classList.toggle("active", rect.dataset.room === roomId);
+    });
+
+    const target = document.getElementById("room-" + roomId);
+    if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+}
+
+// Lightbox Controls
+function openLightbox(index) {
+    if (!lightboxPhotos.length) return;
+    lightboxIndex = (index + lightboxPhotos.length) % lightboxPhotos.length;
+    lightboxImg.src = lightboxPhotos[lightboxIndex].url;
+    lightboxCaption.textContent = `${lightboxPhotos[lightboxIndex].caption} (${lightboxIndex + 1} of ${lightboxPhotos.length})`;
+    photoLightbox.style.display = "flex";
+}
+
+document.getElementById("prevPhotoBtn").addEventListener("click", () => openLightbox(lightboxIndex - 1));
+document.getElementById("nextPhotoBtn").addEventListener("click", () => openLightbox(lightboxIndex + 1));
+document.getElementById("closeLightboxBtn").addEventListener("click", () => {
+    photoLightbox.style.display = "none";
+});
+photoLightbox.addEventListener("click", (e) => {
+    if (e.target === photoLightbox) photoLightbox.style.display = "none";
+});
+
+// =========================================================
+// PAGE 3: VIEWING APPLICATION & $20 USDT PAYMENT
+// =========================================================
+function getMinViewingDateString() {
+    const today = new Date();
+    const minDate = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 3);
+    const yyyy = minDate.getFullYear();
+    const mm = String(minDate.getMonth() + 1).padStart(2, "0");
+    const dd = String(minDate.getDate()).padStart(2, "0");
+    return `${yyyy}-${mm}-${dd}`;
+}
+
+function setupMinViewingDate() {
+    const minDateStr = getMinViewingDateString();
+    viewingDateInput.min = minDateStr;
+    minDateNotice.textContent = `Earliest available viewing date is ${minDateStr} (3 days from today) or later.`;
+}
+
+function updateWalletDisplay() {
+    walletAddress.value = USDT_WALLETS[usdtNetwork.value] || "";
+}
+
+function openApplicationPage(propertyId) {
+    selectedProperty = PROPERTIES.find(p => p.id === propertyId);
+    if (!selectedProperty) return;
+
+    selectedHouseBanner.innerHTML = `
+        <img src="${selectedProperty.image}" alt="${selectedProperty.title}">
+        <div class="selected-house-details">
+            <h3>${selectedProperty.address}</h3>
+            <p><strong>${formatUSD(selectedProperty.price)}</strong> • ${selectedProperty.beds} Beds • ${selectedProperty.baths} Baths • ${selectedProperty.sqft.toLocaleString()} Sq Ft (${selectedProperty.mls})</p>
+        </div>
+    `;
+
+    viewingApplicationForm.reset();
+    screenshotPreview.style.display = "none";
+    screenshotPreview.src = "";
+    confirmationBox.style.display = "none";
+
+    setupMinViewingDate();
+    updateWalletDisplay();
+    showOnlyPage(applicationPage);
+}
+
+// Navigation Listeners
+document.getElementById("logoHome").addEventListener("click", () => showOnlyPage(listingsPage));
+document.getElementById("backFromDetailBtn").addEventListener("click", () => showOnlyPage(listingsPage));
+document.getElementById("backToDetailFromAppBtn").addEventListener("click", () => {
+    if (selectedProperty) openPropertyDetail(selectedProperty.id);
+    else showOnlyPage(listingsPage);
+});
+
+usdtNetwork.addEventListener("change", updateWalletDisplay);
+
+copyWalletBtn.addEventListener("click", async () => {
+    try {
+        await navigator.clipboard.writeText(walletAddress.value);
+        copyWalletBtn.textContent = "Copied!";
+        setTimeout(() => { copyWalletBtn.textContent = "Copy"; }, 1800);
+    } catch {
+        walletAddress.select();
+        document.execCommand("copy");
+        copyWalletBtn.textContent = "Copied!";
+        setTimeout(() => { copyWalletBtn.textContent = "Copy"; }, 1800);
+    }
+});
+
+paymentScreenshot.addEventListener("change", () => {
+    const file = paymentScreenshot.files[0];
+    if (!file) {
+        screenshotPreview.style.display = "none";
+        return;
+    }
+    const reader = new FileReader();
+    reader.onload = (e) => {
+        screenshotPreview.src = e.target.result;
+        screenshotPreview.style.display = "block";
+    };
+    reader.readAsDataURL(file);
+});
+
+viewingApplicationForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const minAllowed = getMinViewingDateString();
+    const chosenDate = viewingDateInput.value;
+
+    if (!chosenDate || chosenDate < minAllowed) {
+        alert(`Please select a viewing date on or after ${minAllowed} (at least 3 days from today).`);
+        return;
+    }
+
+    if (!paymentScreenshot.files || paymentScreenshot.files.length === 0) {
+        alert("Please upload a screenshot of your $20 USDT payment.");
+        return;
+    }
+
+    const name = document.getElementById("applicantName").value.trim();
+    const phone = document.getElementById("applicantPhone").value.trim();
+    const email = document.getElementById("applicantEmail").value.trim();
+    const timeSlot = document.getElementById("viewingTime").value;
+    const network = usdtNetwork.value;
+    const txHash = document.getElementById("txHash").value.trim();
+    const fileName = paymentScreenshot.files[0].name;
+
+    confirmationBox.innerHTML = `
+        <strong>Viewing Application Submitted!</strong><br>
+        <strong>Property:</strong> ${selectedProperty.address} (${selectedProperty.mls})<br>
+        <strong>Applicant:</strong> ${name} (${phone} | ${email})<br>
+        <strong>Scheduled Day & Time:</strong> ${chosenDate} — ${timeSlot}<br>
+        <strong>Payment Method:</strong> $20.00 USDT (${network})<br>
+        <strong>Uploaded Screenshot:</strong> ${fileName}<br>
+        ${txHash ? `<strong>TXID:</strong> <span style="font-family:monospace; word-break:break-all;">${txHash}</span><br>` : ""}
+        Our agent will verify your $20 USDT payment screenshot and send final viewing confirmation to <strong>${email}</strong>.
+    `;
+    confirmationBox.style.display = "block";
+    confirmationBox.scrollIntoView({ behavior: "smooth" });
+});
+
+cityFilter.addEventListener("change", renderListings);
+priceFilter.addEventListener("change", renderListings);
+searchInput.addEventListener("input", renderListings);
+
+renderListings();
+</script>
+</body>
+</html>
