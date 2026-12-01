@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrimeNest USA — Real US Homes & Private Viewing Applications</title>
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #f3f6fa;
+    color: #1e293b;
+    line-height: 1.55;
+}
+
+header {
+    background: #0f172a;
+    color: #ffffff;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.logo span {
+    color: #22c55e;
+}
+
+header .badge {
+    background: #1e293b;
+    border: 1px solid #334155;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    color: #cbd5e1;
+}
+
+.hero {
+    background: linear-gradient(120deg, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.74)),
+                url("https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=80");
+    background-size: cover;
+    background-position: center;
+    color: #ffffff;
+    padding: 55px 6%;
+}
+
+.hero-content {
+    max-width: 760px;
+}
+
+.hero h1 {
+    font-size: 34px;
+    margin-bottom: 10px;
+    line-height: 1.2;
+}
+
+.hero p {
+    font-size: 15px;
+    color: #e2e8f0;
+    margin-bottom: 20px;
+}
+
+.filters {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: #ffffff;
+    padding: 14px;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.filters select, .filters input {
+    flex: 1;
+    min-width: 170px;
+    padding: 11px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #1e293b;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 34px auto;
+    padding: 0 20px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.section-header h2 {
+    font-size: 24px;
+    color: #0f172a;
+}
+
+.fee-note {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.listings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 24px;
+}
+
+.card {
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    border: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+}
+
+.card-img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.card-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.price {
+    font-size: 23px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.mls-tag {
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 12px;
+}
+
+.title {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 3px;
+    color: #1e293b;
+}
+
+.location {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 12px;
+}
+
+.specs {
+    display: flex;
+    gap: 16px;
+    padding: 10px 0;
+    border-top: 1px solid #f1f5f9;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 13px;
+    color: #475569;
+    margin-bottom: 12px;
+}
+
+.desc {
+    font-size: 14px;
+    color: #475569;
+    margin-bottom: 16px;
+    flex: 1;
+}
+
+.card-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-apply {
+    flex: 2;
+    background: #0f172a;
+    color: #ffffff;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.btn-apply:hover {
+    background: #1e293b;
+}
+
+.btn-zillow {
+    flex: 1;
+    background: #f1f5f9;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    padding: 12px 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+}
+
+.btn-zillow:hover {
+    background: #e2e8f0;
+}
+
+/* Application Page View */
+#applicationPage {
+    display: none;
+    max-width: 820px;
+    margin: 34px auto;
+    padding: 0 20px;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+
+.back-link:hover {
+    background: #f1f5f9;
+}
+
+.selected-house-banner {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+}
+
+.selected-house-banner img {
+    width: 130px;
+    height: 95px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.selected-house-details h3 {
+    font-size: 19px;
+    color: #0f172a;
+}
+
+.selected-house-details p {
+    font-size: 14px;
+    color: #475569;
+    margin-top: 2px;
+}
+
+.app-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 28px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+}
+
+.app-section-title {
+    font-size: 18px;
+    color: #0f172a;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 8px;
+    margin: 22px 0 16px;
+}
+
+.app-section-title:first-child {
+    margin-top: 0;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.field {
+    margin-bottom: 15px;
+}
+
+.field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #334155;
+}
+
+.field input, .field select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 14px;
+    background: #ffffff;
+}
+
+.field input:focus, .field select:focus {
+    outline: none;
+    border-color: #16a34a;
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.12);
+}
+
+.crypto-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 18px;
+    margin: 14px 0 20px;
+}
+
+.crypto-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.crypto-header span {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.amount-pill {
+    background: #16a34a;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 6px;
+}
+
+.wallet-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.wallet-input {
+    font-family: monospace;
+    font-size: 13px !important;
+    background: #ffffff;
+    color: #0f172a;
+}
+
+.copy-btn {
+    background: #0f172a;
+    color: #ffffff;
+    border: none;
+    padding: 12px 16px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.copy-btn:hover {
+    background: #334155;
+}
+
+.upload-box {
+    border: 2px dashed #94a3b8;
+    background: #ffffff;
+    padding: 16px;
+    border-radius: 8px;
+}
+
+.upload-box input[type="file"] {
+    border: none;
+    padding: 4px 0;
+}
+
+.screenshot-preview {
+    display: none;
+    margin-top: 12px;
+    max-width: 240px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+}
+
+.helper-text {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 6px;
+}
+
+.btn-submit-app {
+    width: 100%;
+    background: #16a34a;
+    color: #ffffff;
+    border: none;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-submit-app:hover {
+    background: #15803d;
+}
+
+.confirmation-box {
+    display: none;
+    background: #ecfdf5;
+    border: 1px solid #86efac;
+    color: #065f46;
+    padding: 18px;
+    border-radius: 8px;
+    margin-top: 18px;
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+footer {
+    background: #0f172a;
+    color: #94a3b8;
+    text-align: center;
+    padding: 26px 16px;
+    font-size: 13px;
+    margin-top: 50px;
+}
+
+@media (max-width: 640px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .selected-house-banner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .selected-house-banner img {
+        width: 100%;
+        height: 170px;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">PrimeNest <span>USA</span></div>
+    <div class="badge">Real US Zillow-Sourced Listings • $20 USDT Viewing Pass</div>
+</header>
+
+<!-- PAGE 1: HOUSE LISTINGS PAGE -->
+<div id="listingsPage">
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Explore Real US Homes for Sale</h1>
+            <p>Browse active residential listings across major US cities. Select any property you like to apply for a private viewing appointment ($20 USDT viewing fee).</p>
+            <div class="filters">
+                <select id="cityFilter">
+                    <option value="all">All US Cities</option>
+                    <option value="Austin, TX">Austin, TX</option>
+                    <option value="Denver, CO">Denver, CO</option>
+                    <option value="Miami, FL">Miami, FL</option>
+                </select>
+                <select id="priceFilter">
+                    <option value="all">Any Price</option>
+                    <option value="500000">Up to $500,000</option>
+                    <option value="900000">Up to $900,000</option>
+                    <option value="1500000">Up to $1,500,000</option>
+                    <option value="4000000">Up to $4,000,000</option>
+                </select>
+                <input type="text" id="searchInput" placeholder="Search street, MLS, or city...">
+            </div>
+        </div>
+    </section>
+
+    <main class="container">
+        <div class="section-header">
+            <h2>Active US Properties for Sale</h2>
+            <div class="fee-note">Viewing Application Fee: $20.00 USDT</div>
+        </div>
+
+        <div class="listings-grid" id="listingsGrid"></div>
+    </main>
+</div>
+
+<!-- PAGE 2: VIEWING APPLICATION PAGE -->
+<div id="applicationPage">
+    <button type="button" class="back-link" id="backToListingsBtn">← Back to All Houses</button>
+
+    <div class="selected-house-banner" id="selectedHouseBanner"></div>
+
+    <div class="app-card">
+        <form id="viewingApplicationForm">
+            <h2 class="app-section-title">01. Applicant Contact Details</h2>
+            <div class="form-grid">
+                <div class="field">
+                    <label for="applicantName">Full Name *</label>
+                    <input type="text" id="applicantName" required placeholder="Enter your full name">
+                </div>
+
+                <div class="field">
+                    <label for="applicantPhone">Phone Number *</label>
+                    <input type="tel" id="applicantPhone" required placeholder="+1 (555) 234-5678">
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="applicantEmail">Email Address *</label>
+                <input type="email" id="applicantEmail" required placeholder="you@example.com">
+            </div>
+
+            <h2 class="app-section-title">02. Preferred Viewing Schedule</h2>
+            <div class="form-grid">
+                <div class="field">
+                    <label for="viewingDate">Favorite Day for Viewing *</label>
+                    <input type="date" id="viewingDate" required>
+                    <p class="helper-text" id="minDateNotice">Bookings are available starting 3 days from today.</p>
+                </div>
+
+                <div class="field">
+                    <label for="viewingTime">Favorite Time Slot *</label>
+                    <select id="viewingTime" required>
+                        <option value="">Select preferred time</option>
+                        <option>09:00 AM — Morning Viewing</option>
+                        <option>11:00 AM — Late Morning Viewing</option>
+                        <option>01:30 PM — Early Afternoon Viewing</option>
+                        <option>03:30 PM — Afternoon Viewing</option>
+                        <option>05:30 PM — Evening Viewing</option>
+                    </select>
+                </div>
+            </div>
+
+            <h2 class="app-section-title">03. $20 USDT Viewing Fee Payment & Proof</h2>
+            <div class="crypto-box">
+                <div class="crypto-header">
+                    <span>Pay Viewing Fee via Crypto (USDT)</span>
+                    <span class="amount-pill">$20.00 USDT</span>
+                </div>
+
+                <div class="field">
+                    <label for="usdtNetwork">Select USDT Network *</label>
+                    <select id="usdtNetwork" required>
+                        <option value="TRC20">USDT — TRON (TRC20) [Recommended]</option>
+                        <option value="BEP20">USDT — BNB Smart Chain (BEP20)</option>
+                        <option value="ERC20">USDT — Ethereum (ERC20)</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Send Exactly 20 USDT to This Address:</label>
+                    <div class="wallet-row">
+                        <input type="text" id="walletAddress" class="wallet-input" readonly>
+                        <button type="button" class="copy-btn" id="copyWalletBtn">Copy</button>
+                    </div>
+                    <p class="helper-text">Send exactly 20 USDT on the chosen network, then upload your payment screenshot below.</p>
+                </div>
+
+                <div class="field">
+                    <label for="txHash">Transaction Hash / TXID (Optional if shown on screenshot)</label>
+                    <input type="text" id="txHash" placeholder="Paste USDT transaction hash">
+                </div>
+
+                <div class="field" style="margin-bottom: 0;">
+                    <label for="paymentScreenshot">Upload Payment Screenshot *</label>
+                    <div class="upload-box">
+                        <input type="file" id="paymentScreenshot" accept="image/*" required>
+                        <p class="helper-text">Accepted formats: PNG, JPG, JPEG, WEBP showing the $20 USDT transfer.</p>
+                        <img id="screenshotPreview" class="screenshot-preview" alt="Payment screenshot preview">
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit-app">Submit Viewing Application</button>
+        </form>
+
+        <div class="confirmation-box" id="confirmationBox"></div>
+    </div>
+</div>
+
+<footer>
+    <strong>PrimeNest USA Real Estate</strong><br>
+    Listing details reference active Zillow MLS records. Viewing applications require a $20 USDT processing fee and at least 3 days advance scheduling.
+</footer>
+
+<script>
+// =========================================================
+// 1. REPLACE WITH YOUR OWN USDT WALLET ADDRESSES
+// =========================================================
+const USDT_WALLETS = {
+    TRC20: "TYourTronTRC20WalletAddressHere12345",
+    BEP20: "0xYourBEP20WalletAddressHere1234567890",
+    ERC20: "0xYourERC20WalletAddressHere1234567890"
+};
+
+// =========================================================
+// 2. REAL ACTIVE ZILLOW PROPERTIES FOR SALE
+// =========================================================
+const PROPERTIES = [
+    {
+        id: 1,
+        title: "6724 Vicenza Dr",
+        city: "Austin, TX",
+        address: "6724 Vicenza Dr, Austin, TX 78739",
+        mls: "MLS #6862106",
+        price: 1193720,
+        beds: 4,
+        baths: 3,
+        sqft: 4005,
+        zillowUrl: "https://www.zillow.com/homedetails/6724-Vicenza-Dr-Austin-TX-78739/303836305_zpid/",
+        image: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=900&q=80",
+        description: "Spacious Circle C Ranch home in Austin, TX on a 6,716 sq ft lot with modern finishes and active Unlock MLS listing."
+    },
+    {
+        id: 2,
+        title: "400 W 51st St #A",
+        city: "Austin, TX",
+        address: "400 W 51st St #A, Austin, TX 78751",
+        mls: "MLS #3931631",
+        price: 650000,
+        beds: 3,
+        baths: 3,
+        sqft: 1515,
+        zillowUrl: "https://www.zillow.com/homedetails/400-W-51st-St-A-Austin-TX-78751/124836619_zpid/",
+        image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80",
+        description: "North Loop Austin residence featuring vaulted ceilings, built-in bookcases, home office space, and private fenced yard."
+    },
+    {
+        id: 3,
+        title: "8204 Texas Plume Rd",
+        city: "Austin, TX",
+        address: "8204 Texas Plume Rd, Austin, TX 78759",
+        mls: "MLS #2712934",
+        price: 1250000,
+        beds: 4,
+        baths: 3,
+        sqft: 4882,
+        zillowUrl: "https://www.zillow.com/homedetails/8204-Texas-Plume-Rd-Austin-TX-78759/29370246_zpid/",
+        image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=900&q=80",
+        description: "Expansive Northwest Austin property set on a private 0.63-acre wooded lot with mature native trees."
+    },
+    {
+        id: 4,
+        title: "52 N Lincoln Street",
+        city: "Denver, CO",
+        address: "52 N Lincoln Street, Denver, CO 80203",
+        mls: "MLS #4487480",
+        price: 825000,
+        beds: 3,
+        baths: 2,
+        sqft: 2843,
+        zillowUrl: "https://www.zillow.com/homedetails/52-N-Lincoln-St-Denver-CO-80203/13345020_zpid/",
+        image: "https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=900&q=80",
+        description: "Two-story Denver home featuring quartz & butcher block kitchen island, partial mountain views, and enclosed backyard patio."
+    },
+    {
+        id: 5,
+        title: "1296 S York Street",
+        city: "Denver, CO",
+        address: "1296 S York Street, Denver, CO 80210",
+        mls: "MLS #3955502",
+        price: 3395000,
+        beds: 5,
+        baths: 6,
+        sqft: 6128,
+        zillowUrl: "https://www.zillow.com/homedetails/1296-S-York-St-Denver-CO-80210/13370398_zpid/",
+        image: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=900&q=80",
+        description: "Luxury Washington Park area corner-lot home with rooftop deck, city & mountain views, fire pit, and EV-ready 2-car garage."
+    },
+    {
+        id: 6,
+        title: "17255 SW 95th Ave #H216",
+        city: "Miami, FL",
+        address: "17255 SW 95th Ave #H216, Miami, FL 33157",
+        mls: "MLS #A12122072",
+        price: 215000,
+        beds: 2,
+        baths: 1,
+        sqft: 801,
+        zillowUrl: "https://www.zillow.com/homedetails/17255-SW-95th-Ave-H216-Miami-FL-33157/466832819_zpid/",
+        image: "https://images.unsplash.com/photo-1576941089067-2de3c901e126?auto=format&fit=crop&w=900&q=80",
+        description: "Palmetto Bay Miami condominium featuring courtyard views, gated community access, and resident pool amenities."
+    }
+];
+
+const listingsPage = document.getElementById("listingsPage");
+const applicationPage = document.getElementById("applicationPage");
+const listingsGrid = document.getElementById("listingsGrid");
+const cityFilter = document.getElementById("cityFilter");
+const priceFilter = document.getElementById("priceFilter");
+const searchInput = document.getElementById("searchInput");
+
+const backToListingsBtn = document.getElementById("backToListingsBtn");
+const selectedHouseBanner = document.getElementById("selectedHouseBanner");
+const viewingApplicationForm = document.getElementById("viewingApplicationForm");
+const viewingDateInput = document.getElementById("viewingDate");
+const minDateNotice = document.getElementById("minDateNotice");
+const usdtNetwork = document.getElementById("usdtNetwork");
+const walletAddress = document.getElementById("walletAddress");
+const copyWalletBtn = document.getElementById("copyWalletBtn");
+const paymentScreenshot = document.getElementById("paymentScreenshot");
+const screenshotPreview = document.getElementById("screenshotPreview");
+const confirmationBox = document.getElementById("confirmationBox");
+
+let selectedProperty = null;
+
+function formatUSD(amount) {
+    return "$" + amount.toLocaleString("en-US");
+}
+
+// Compute YYYY-MM-DD for Today + 3 days
+function getMinViewingDateString() {
+    const today = new Date();
+    const minDate = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 3);
+    const yyyy = minDate.getFullYear();
+    const mm = String(minDate.getMonth() + 1).padStart(2, "0");
+    const dd = String(minDate.getDate()).padStart(2, "0");
+    return `${yyyy}-${mm}-${dd}`;
+}
+
+function setupMinViewingDate() {
+    const minDateStr = getMinViewingDateString();
+    viewingDateInput.min = minDateStr;
+    minDateNotice.textContent = `Earliest available viewing date is ${minDateStr} (3 days from today) or later.`;
+}
+
+function renderListings() {
+    const city = cityFilter.value;
+    const maxPrice = priceFilter.value === "all" ? Infinity : Number(priceFilter.value);
+    const query = searchInput.value.trim().toLowerCase();
+
+    const filtered = PROPERTIES.filter(p => {
+        const matchesCity = city === "all" || p.city === city;
+        const matchesPrice = p.price <= maxPrice;
+        const matchesQuery = !query ||
+            p.title.toLowerCase().includes(query) ||
+            p.address.toLowerCase().includes(query) ||
+            p.mls.toLowerCase().includes(query) ||
+            p.description.toLowerCase().includes(query);
+        return matchesCity && matchesPrice && matchesQuery;
+    });
+
+    if (filtered.length === 0) {
+        listingsGrid.innerHTML = "<p>No Zillow properties match your current filters.</p>";
+        return;
+    }
+
+    listingsGrid.innerHTML = filtered.map(p => `
+        <article class="card">
+            <img src="${p.image}" alt="${p.title}" class="card-img">
+            <div class="card-body">
+                <div class="price-row">
+                    <span class="price">${formatUSD(p.price)}</span>
+                    <span class="mls-tag">${p.mls}</span>
+                </div>
+                <h3 class="title">${p.title}</h3>
+                <p class="location">${p.address}</p>
+                <div class="specs">
+                    <span><strong>${p.beds}</strong> Beds</span>
+                    <span><strong>${p.baths}</strong> Baths</span>
+                    <span><strong>${p.sqft.toLocaleString()}</strong> Sq Ft</span>
+                </div>
+                <p class="desc">${p.description}</p>
+                <div class="card-actions">
+                    <button type="button" class="btn-apply" onclick="openApplicationPage(${p.id})">
+                        Apply for Viewing ($20)
+                    </button>
+                    <a href="${p.zillowUrl}" target="_blank" rel="noopener" class="btn-zillow">
+                        Zillow ↗
+                    </a>
+                </div>
+            </div>
+        </article>
+    `).join("");
+}
+
+function updateWalletDisplay() {
+    walletAddress.value = USDT_WALLETS[usdtNetwork.value] || "";
+}
+
+function openApplicationPage(propertyId) {
+    selectedProperty = PROPERTIES.find(p => p.id === propertyId);
+    if (!selectedProperty) return;
+
+    selectedHouseBanner.innerHTML = `
+        <img src="${selectedProperty.image}" alt="${selectedProperty.title}">
+        <div class="selected-house-details">
+            <h3>${selectedProperty.address}</h3>
+            <p><strong>${formatUSD(selectedProperty.price)}</strong> • ${selectedProperty.beds} Beds • ${selectedProperty.baths} Baths • ${selectedProperty.sqft.toLocaleString()} Sq Ft (${selectedProperty.mls})</p>
+            <p style="margin-top:4px;"><a href="${selectedProperty.zillowUrl}" target="_blank" rel="noopener" style="color:#16a34a; font-weight:600; text-decoration:none;">View Original Zillow Listing ↗</a></p>
+        </div>
+    `;
+
+    viewingApplicationForm.reset();
+    screenshotPreview.style.display = "none";
+    screenshotPreview.src = "";
+    confirmationBox.style.display = "none";
+
+    setupMinViewingDate();
+    updateWalletDisplay();
+
+    listingsPage.style.display = "none";
+    applicationPage.style.display = "block";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+backToListingsBtn.addEventListener("click", () => {
+    applicationPage.style.display = "none";
+    listingsPage.style.display = "block";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+usdtNetwork.addEventListener("change", updateWalletDisplay);
+
+copyWalletBtn.addEventListener("click", async () => {
+    try {
+        await navigator.clipboard.writeText(walletAddress.value);
+        copyWalletBtn.textContent = "Copied!";
+        setTimeout(() => { copyWalletBtn.textContent = "Copy"; }, 1800);
+    } catch {
+        walletAddress.select();
+        document.execCommand("copy");
+        copyWalletBtn.textContent = "Copied!";
+        setTimeout(() => { copyWalletBtn.textContent = "Copy"; }, 1800);
+    }
+});
+
+paymentScreenshot.addEventListener("change", () => {
+    const file = paymentScreenshot.files[0];
+    if (!file) {
+        screenshotPreview.style.display = "none";
+        return;
+    }
+    const reader = new FileReader();
+    reader.onload = (e) => {
+        screenshotPreview.src = e.target.result;
+        screenshotPreview.style.display = "block";
+    };
+    reader.readAsDataURL(file);
+});
+
+viewingApplicationForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const minAllowed = getMinViewingDateString();
+    const chosenDate = viewingDateInput.value;
+
+    if (!chosenDate || chosenDate < minAllowed) {
+        alert(`Please select a viewing date on or after ${minAllowed} (at least 3 days from today).`);
+        return;
+    }
+
+    if (!paymentScreenshot.files || paymentScreenshot.files.length === 0) {
+        alert("Please upload a screenshot of your $20 USDT payment.");
+        return;
+    }
+
+    const name = document.getElementById("applicantName").value.trim();
+    const phone = document.getElementById("applicantPhone").value.trim();
+    const email = document.getElementById("applicantEmail").value.trim();
+    const timeSlot = document.getElementById("viewingTime").value;
+    const network = usdtNetwork.value;
+    const txHash = document.getElementById("txHash").value.trim();
+    const fileName = paymentScreenshot.files[0].name;
+
+    confirmationBox.innerHTML = `
+        <strong>Viewing Application Submitted!</strong><br>
+        <strong>Property:</strong> ${selectedProperty.address} (${selectedProperty.mls})<br>
+        <strong>Applicant:</strong> ${name} (${phone} | ${email})<br>
+        <strong>Scheduled Day & Time:</strong> ${chosenDate} — ${timeSlot}<br>
+        <strong>Payment Method:</strong> $20.00 USDT (${network})<br>
+        <strong>Uploaded Screenshot:</strong> ${fileName}<br>
+        ${txHash ? `<strong>TXID:</strong> <span style="font-family:monospace; word-break:break-all;">${txHash}</span><br>` : ""}
+        Our agent will verify your $20 USDT payment screenshot and send final viewing confirmation to <strong>${email}</strong>.
+    `;
+    confirmationBox.style.display = "block";
+    confirmationBox.scrollIntoView({ behavior: "smooth" });
+});
+
+cityFilter.addEventListener("change", renderListings);
+priceFilter.addEventListener("change", renderListings);
+searchInput.addEventListener("input", renderListings);
+
+renderListings();
+</script>
+</body>
+</html>
